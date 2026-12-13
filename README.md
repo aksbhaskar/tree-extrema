@@ -1,6 +1,6 @@
 # Sharp bounds for the degree-eccentricity index of trees with prescribed maximum degree
 
-Akshat Bhaskar · 13 December 2026 · Preprint awaiting independent review
+Akshat Bhaskar · 13 December 2026
 
 **[Full paper](paper/tree-extrema.pdf)** (10 pages) · **[Finite bounds](paper/finite-bounds.pdf)** (3 pages) · [LaTeX sources and build instructions](paper/README.md)
 
