@@ -1,0 +1,31 @@
+n= 2 trees=     1 moves=     0 spines=     0 profiles=    0 OK
+n= 3 trees=     1 moves=     0 spines=     0 profiles=    0 OK
+n= 4 trees=     2 moves=     0 spines=     1 profiles=    1 OK
+n= 5 trees=     3 moves=     0 spines=     2 profiles=    2 OK
+n= 6 trees=     6 moves=     0 spines=     5 profiles=    5 OK
+n= 7 trees=    11 moves=     1 spines=     9 profiles=   10 OK
+n= 8 trees=    23 moves=     3 spines=    19 profiles=   20 OK
+n= 9 trees=    47 moves=    11 spines=    35 profiles=   39 OK
+n=10 trees=   106 moves=    34 spines=    71 profiles=   73 OK
+n=11 trees=   235 moves=    99 spines=   135 profiles=  132 OK
+n=12 trees=   551 moves=   279 spines=   271 profiles=  240 OK
+n=13 trees=  1301 moves=   773 spines=   527 profiles=  427 OK
+n=14 trees=  3159 moves=  2103 spines=  1055 profiles=  751 OK
+n=15 trees=  7741 moves=  5661 spines=  2079 profiles= 1315 OK
+n=16 trees= 19320 moves= 15160 spines=  4159 profiles= 2278 OK
+n=17 trees= 48629 moves= 40373 spines=  8255 profiles= 3926 OK
+n=18 trees=123867 moves=107355 spines= 16511 profiles= 6734 OK
+n=19 trees=317955 moves=285059 spines= 32895 profiles=11493 OK
+n=20 trees=823065 moves=757273 spines= 65791 profiles=19537 OK
+Totals
+  marks = 1,954,962
+  moves = 1,214,184
+  optimal_fixed_D_spines = 706
+  paths = 19
+  profiles = 46,983
+  single_center_profiles = 26,937
+  single_leaf = 879,645
+  spines = 131,820
+  strict_lower = 1,783,568
+  transfers = 4,231,883
+  trees = 1,346,023

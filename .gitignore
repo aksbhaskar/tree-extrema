@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.lake/
+*.olean
+*.ilean
+*.aux
+*.out
+*.log
+*.synctex.gz
+*.toc
+*.fls
+*.fdb_latexmk
+.DS_Store
+Thumbs.db

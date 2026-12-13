@@ -1,0 +1,21 @@
+n= 2          1 trees   pass
+n= 3          1 trees   pass
+n= 4          2 trees   pass
+n= 5          3 trees   pass
+n= 6          6 trees   pass
+n= 7         11 trees   pass
+n= 8         23 trees   pass
+n= 9         47 trees   pass
+n=10        106 trees   pass
+n=11        235 trees   pass
+n=12        551 trees   pass
+n=13      1,301 trees   pass
+n=14      3,159 trees   pass
+n=15      7,741 trees   pass
+n=16     19,320 trees   pass
+n=17     48,629 trees   pass
+n=18    123,867 trees   pass
+n=19    317,955 trees   pass
+n=20    823,065 trees   pass
+1,346,023 trees, 16,152,276 tree/parameter comparisons, 2,064 pairs of sharp bounds certified.
+Exact optimizer and integer-grid witnesses agree on all 2,064 pairs.

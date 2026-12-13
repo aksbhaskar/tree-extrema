@@ -1,0 +1,7 @@
+PASS  increment
+PASS  endpoint gain
+PASS  transfer
+PASS  eccentricity step
+PASS  load step
+PASS  quarter
+Six sign deductions checked under the stated ordered-real and power laws.

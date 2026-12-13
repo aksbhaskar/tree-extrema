@@ -1,0 +1,1 @@
+30,628 (n, degree) cases passed through n=250, including 46 with ties. 27,898 direct summation checks.

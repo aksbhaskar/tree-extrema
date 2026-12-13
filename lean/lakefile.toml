@@ -1,0 +1,11 @@
+name = "tree_extrema"
+version = "0.2.0"
+defaultTargets = ["TreeExtrema"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.29.0"
+
+[[lean_lib]]
+name = "TreeExtrema"
