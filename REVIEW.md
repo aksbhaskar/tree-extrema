@@ -27,7 +27,7 @@
 
 - [ ] Reproduce the [six-vertex case](ARITHMETIC.md#a-six-vertex-regression-case) by hand. The corrected minimum has degree three at the center. Confirm the second regression case by independent enumeration.
 - [ ] Check outward rounding in the repeated square roots and products, especially for negative coefficients after subtracting scores. Confirm unresolved comparisons raise an error.
-- [ ] Check that a clean run matches the saved [structural](evidence/structure.txt) and [grid](evidence/checks.txt) logs. Run the six [Lean candidates](lean/README.md) in a trusted environment before making any claim about their verification.
+- [ ] Check that a clean run matches the saved [structural](evidence/structure.txt) and [grid](evidence/checks.txt) logs. Repeat the [Lean checks](lean/README.md) in a trusted environment and compare the formal statements with the paper. In particular, check which inputs to the numerical lemmas the tree argument must supply.
 
 ## 5. Review stronger claims separately
 

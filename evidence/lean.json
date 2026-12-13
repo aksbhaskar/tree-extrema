@@ -1,0 +1,235 @@
+{
+  "scope": "Selected lemmas in Sections 1 and 2. The two complete graph theorems are not formalized.",
+  "originalRevision": "0585012270f71eb71e28ca03f8329f52ac2b32b8",
+  "originalSixStatementsUnchanged": true,
+  "toolchain": "Lean (version 4.29.0, x86_64-w64-windows-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)",
+  "dependencyRevisions": {
+    "mathlib": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+    "plausible": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "48d5698bc464786347c1b0d859b18f938420f060",
+    "proofwidgets": "3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3",
+    "aesop": "7152850e7b216a0d409701617721b6e469d34bf6",
+    "Qq": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+    "batteries": "756e3321fd3b02a85ffda19fef789916223e578c",
+    "Cli": "7802da01beb530bf051ab657443f9cd9bc3e1a29"
+  },
+  "libraryManifestSHA256": "38a5855c2eb6e9947027d693f8923e9a59ffd92c98010a68be9851921f9de425",
+  "checks": "Warnings treated as errors, printed axiom audit and kernel replay from imports.",
+  "declarations": 31,
+  "modules": {
+    "TreeExtrema": {
+      "file": "TreeExtrema.lean",
+      "sha256": "5df2785af798bcb481c1ce526190e78f3db7c86532107cf7af6a3efd591206fc",
+      "checkedUTC": "2026-12-13T08:46:40.047517+00:00",
+      "exitCode": 0,
+      "axioms": {
+        "TreeExtrema.increment_lt_double": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.endpoint_gain": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.balance_transfer": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.drop_quarter": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.marginal_degree": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.marginal_distance": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernelReplay": {
+        "mode": "replay from imports",
+        "exitCode": 0,
+        "checkedUTC": "2026-12-13T08:47:32.309593+00:00"
+      }
+    },
+    "SpineGeometry": {
+      "file": "SpineGeometry.lean",
+      "sha256": "1ea3343c6da83b55ec29e0091df1f7cbbe07334dfc3640ba6a3f13daa33e6cd3",
+      "checkedUTC": "2026-12-13T08:29:10.964253+00:00",
+      "exitCode": 0,
+      "axioms": {
+        "TreeExtrema.Geometry.eccentricity_eq": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.center_level_eq": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.leaf_branch_exists": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.move_bijection": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.moved_diameter": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.child_exchange": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.retained_nondecrease": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.branch_eccentricity": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Geometry.endpoint_eccentricities": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernelReplay": {
+        "mode": "replay from imports",
+        "exitCode": 0,
+        "checkedUTC": "2026-12-13T08:42:53.214552+00:00"
+      }
+    },
+    "CenterProfiles": {
+      "file": "CenterProfiles.lean",
+      "sha256": "148f34574137f2c197faee205d04de389597ee9248ecbf1a9d9b16abe8d65b21",
+      "checkedUTC": "2026-12-13T08:39:25.486267+00:00",
+      "exitCode": 0,
+      "axioms": {
+        "TreeExtrema.Profiles.parent_in_range": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.single_root": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.two_arms": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.split_feasible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.marked_feasible": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.unmarked_links": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.marked_links": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.even_center": [
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Profiles.odd_center": [
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernelReplay": {
+        "mode": "replay from imports",
+        "exitCode": 0,
+        "checkedUTC": "2026-12-13T08:42:57.526038+00:00"
+      }
+    },
+    "AllocationBounds": {
+      "file": "AllocationBounds.lean",
+      "sha256": "de6c4636b5308b620000735e80eaf6368a1f136949edcb56098dd76333cf1e87",
+      "checkedUTC": "2026-12-13T08:46:59.664216+00:00",
+      "exitCode": 0,
+      "axioms": {
+        "TreeExtrema.Allocation.merge_sites": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Allocation.packed_upper": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Allocation.packed_attained": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Allocation.balanced_lower": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.Allocation.balanced_attained": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernelReplay": {
+        "mode": "replay from imports",
+        "exitCode": 0,
+        "checkedUTC": "2026-12-13T08:47:41.952858+00:00"
+      }
+    },
+    "LeafEvaluation": {
+      "file": "LeafEvaluation.lean",
+      "sha256": "f6f9840f81cce16a225e547d49b873b4cf6e126db9e37d7dbf1c80f78fb510a7",
+      "checkedUTC": "2026-12-13T08:47:15.770266+00:00",
+      "exitCode": 0,
+      "axioms": {
+        "TreeExtrema.LeafEvaluation.rest_le": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ],
+        "TreeExtrema.LeafEvaluation.leaf_move_strict": [
+          "Classical.choice",
+          "Quot.sound",
+          "propext"
+        ]
+      },
+      "kernelReplay": {
+        "mode": "replay from imports",
+        "exitCode": 0,
+        "checkedUTC": "2026-12-13T08:47:50.653693+00:00"
+      }
+    }
+  }
+}

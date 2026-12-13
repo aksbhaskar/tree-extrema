@@ -4,9 +4,9 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
 /-!
-Candidate proofs of six real inequalities from Sections 1 and 2.
-These sources have not yet been built. They do not formalize the graph
-transformations, the constructions or either global extremum theorem.
+Six real inequalities used in Sections 1 and 2.
+This file covers the numerical estimates. The global graph theorems
+require additional arguments.
 -/
 
 namespace TreeExtrema
@@ -88,7 +88,7 @@ theorem drop_quarter {a : ℝ} (ha : a < 0) :
   nlinarith only [h, sq_nonneg (1 - 2 * (2 : ℝ) ^ a)]
 
 /-- Gain from adding one leaf. The degree m is measured before attachment. -/
-def marginal (e m a b : ℝ) : ℝ :=
+noncomputable def marginal (e m a b : ℝ) : ℝ :=
   (e + 1) ^ b - (m ^ a - (m + 1) ^ a) * e ^ b
 
 /-- Adding a leaf at a higher current degree yields a strictly larger gain. -/

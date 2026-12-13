@@ -1,6 +1,8 @@
 # Sharp bounds for the degree–eccentricity index of trees
 
-**Research draft 0.2 · 13 December 2026 · Unreviewed · Lean build pending**
+**Research draft 0.2 · 13 December 2026 · Unreviewed · Partial formalization**
+
+Lean 4.29.0 checked **31 supporting statements**. The [verification record](evidence/lean.json) lists the source hashes and proof dependencies, and the [compiler log](evidence/lean-log.txt) records the module checks. The six original inequality statements are unchanged. The complete graph theorems and the asymptotics remain unverified in Lean.
 
 For a tree $T$ with $n$ vertices and maximum degree **equal to** $\Delta$, consider
 
@@ -21,7 +23,7 @@ A fixed-precision calculation in the original demonstration solver could select 
 - Read the [nine-page draft](paper/tree-extrema.pdf), especially Sections 1 and 2. The [LaTeX source](paper/tree-extrema.tex) is a companion version. The PDF was rendered separately. A clean LaTeX build remains to be checked.
 - Use the [review checklist](REVIEW.md) to examine the claims in order of importance. The asymptotic results can be set aside during the first review.
 - Review the [two elementary inequalities](INEQUALITIES.md) in isolation, then inspect [all six sign deductions](check_inequalities.py).
-- See the [Lean plan](lean/README.md) for the six candidate declarations and the limits of their scope. They are uncompiled.
+- See [what Lean checks](lean/README.md) for the formal statements, their assumptions and the remaining gaps. The two universal extremum theorems still need a complete formal proof.
 - Review the [solver](tree_bounds.py) and the [independent small-tree tests](tests/test_independent.py).
 
 ## Reproduce the evidence
@@ -53,7 +55,7 @@ For the first command, the minimum rounds to 16.951629601947 at diameter 4 and t
 
 The separate labelled test uses exact integer scaling, a different enumeration and a different distance algorithm. The larger enumeration checks counts against [OEIS A000055](https://oeis.org/A000055), bounds the rounding error on the stated grid and compares radical coefficients when the error intervals overlap. The new solver reproduces all 2,064 pairs of optimal scores using exact expressions. Input decimals are interpreted as rationals. The displayed decimals are rounded. No finite test establishes the universal theorems or the asymptotics.
 
-This snapshot uses local checks. Run the commands above from the repository root. For the six Lean inequalities, follow the [Lean instructions](lean/README.md). This repository does not require permission to install GitHub Actions workflows.
+The Python commands run from the repository root. Follow the [Lean instructions](lean/README.md) to check the proof modules locally. The verification uses the exact library versions recorded in the [manifest](lean/lake-manifest.json).
 
 ## Python interface in 0.2
 

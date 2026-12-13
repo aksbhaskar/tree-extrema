@@ -1,0 +1,107 @@
+{
+  "commit": "0585012270f71eb71e28ca03f8329f52ac2b32b8",
+  "localFilesMatch": 23,
+  "python": "3.12.14",
+  "checks": [
+    {
+      "test": "unit tests",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exitCode": 0,
+      "seconds": 3.36,
+      "summary": [
+        "Ran 19 tests in 2.724s",
+        "",
+        "OK"
+      ]
+    },
+    {
+      "test": "power inequalities",
+      "command": [
+        "python",
+        "-B",
+        "check_inequalities.py"
+      ],
+      "exitCode": 0,
+      "seconds": 0.22,
+      "matches": "evidence/inequalities.txt",
+      "sha256": "65edacf803f3acfb2fa35a70763fc0332220a308e5fe5602ff1d80909af8fdac",
+      "summary": [
+        "PASS  load step",
+        "PASS  quarter",
+        "Six sign deductions checked under the stated ordered-real and power laws."
+      ]
+    },
+    {
+      "test": "diameters",
+      "command": [
+        "python",
+        "-B",
+        "tree_bounds.py",
+        "--check-diameters",
+        "250"
+      ],
+      "exitCode": 0,
+      "seconds": 5.46,
+      "matches": "evidence/diameters.txt",
+      "sha256": "46ca442a159c84f6f08226b90d95a7182d2c781735efa4d0af486391f7e6a804",
+      "summary": [
+        "30,628 (n, degree) cases passed through n=250, including 46 with ties. 27,898 direct summation checks."
+      ]
+    },
+    {
+      "test": "exhaustive enumeration",
+      "command": [
+        "python",
+        "-B",
+        "tree_bounds.py",
+        "--verify",
+        "20"
+      ],
+      "exitCode": 0,
+      "seconds": 375.71,
+      "matches": "evidence/checks.txt",
+      "sha256": "82b9cfb2e2251de5a953fe9e246e1825d932f60fca6f214c8d661fc58f4735f7",
+      "summary": [
+        "n=20    823,065 trees   pass",
+        "1,346,023 trees, 16,152,276 tree/parameter comparisons, 2,064 pairs of sharp bounds certified.",
+        "Exact optimizer and integer-grid witnesses agree on all 2,064 pairs."
+      ]
+    },
+    {
+      "test": "graph transformations",
+      "command": [
+        "python",
+        "-B",
+        "audit_trees.py",
+        "20",
+        "--workers",
+        "2"
+      ],
+      "exitCode": 0,
+      "seconds": 426.23,
+      "matches": "evidence/structure.txt",
+      "sha256": "00be5353babdf4ea5ef463331da3e06ca895921bc8e3c606cbbbefc7917799a9",
+      "summary": [
+        "  strict_lower = 1,783,568",
+        "  transfers = 4,231,883",
+        "  trees = 1,346,023"
+      ]
+    }
+  ],
+  "updated": "2026-12-13T08:30:55.483614+00:00",
+  "revisedEdition": {
+    "tests": 21,
+    "exitCode": 0,
+    "unchangedSolverAndEnumeration": true,
+    "note": "Two more regression tests cover the extended list of Lean modules and audit reports."
+  }
+}

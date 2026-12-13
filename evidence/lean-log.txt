@@ -1,0 +1,45 @@
+TreeExtrema.lean
+'TreeExtrema.increment_lt_double' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.endpoint_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.balance_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.drop_quarter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.marginal_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.marginal_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TreeExtrema
+
+SpineGeometry.lean
+'TreeExtrema.Geometry.eccentricity_eq' depends on axioms: [propext, Quot.sound]
+'TreeExtrema.Geometry.center_level_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Geometry.leaf_branch_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Geometry.move_bijection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Geometry.moved_diameter' depends on axioms: [propext, Quot.sound]
+'TreeExtrema.Geometry.child_exchange' depends on axioms: [propext, Quot.sound]
+'TreeExtrema.Geometry.retained_nondecrease' depends on axioms: [propext, Quot.sound]
+'TreeExtrema.Geometry.branch_eccentricity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Geometry.endpoint_eccentricities' depends on axioms: [propext, Quot.sound]
+replaying SpineGeometry
+
+CenterProfiles.lean
+'TreeExtrema.Profiles.parent_in_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.single_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.two_arms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.split_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.marked_feasible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.unmarked_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.marked_links' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Profiles.even_center' depends on axioms: [propext, Quot.sound]
+'TreeExtrema.Profiles.odd_center' depends on axioms: [propext, Quot.sound]
+replaying CenterProfiles
+
+AllocationBounds.lean
+'TreeExtrema.Allocation.merge_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Allocation.packed_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Allocation.packed_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Allocation.balanced_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.Allocation.balanced_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AllocationBounds
+
+LeafEvaluation.lean
+'TreeExtrema.LeafEvaluation.rest_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.LeafEvaluation.leaf_move_strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LeafEvaluation
