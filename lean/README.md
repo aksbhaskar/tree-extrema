@@ -1,4 +1,6 @@
-# Scope of the Lean checks
+# Supporting results in version 0.2
+
+This folder preserves the original five modules and their checks. The [version 0.3 guide](../FINITE-PROOF.md) covers the subsequent proof of both finite bounds and attainment in [FiniteBounds.lean](../FiniteBounds.lean#L3924). Use the project root for the new proof.
 
 The files formalize steps from Sections 1 and 2. They do not state or prove the two complete extremum theorems. The results about the optimal diameter and asymptotic behavior in Sections 3 and 4 also remain outside the formalization.
 

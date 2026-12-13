@@ -1,0 +1,8 @@
+Running lake env lean --version
+Running lake build FiniteBounds
+Running lake env leanchecker -v FiniteBounds
+Running lake env lean -DwarningAsError=true .lake/TEMP/Dependencies.lean
+Running lake env lean -DwarningAsError=true ReadBack.lean
+PASS. Lean 4.29.0 built and replayed FiniteBounds.
+Verified dependencies for 175 public theorems and the separate restatement.
+FiniteBounds.lean SHA-256 b8359c8ab9bb126b2b881eaa89a38204c7528bf1ef213b7d44bdfed7ee5a97f8

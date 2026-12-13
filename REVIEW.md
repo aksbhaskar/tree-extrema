@@ -1,11 +1,12 @@
 # Review checklist
 
-**First review goal** — Decide whether Theorems 1 and 2 solve the two remaining finite extremal questions. Record the commit checked, scope, argument or counterexample, and any correction needed. A review of one claim leaves the others open.
+**First review goal** — Compare the exact finite statements in [the formal proof](FiniteBounds.lean#L3924), [the plain graph restatement](ReadBack.lean) and the [manuscript](paper/tree-extrema.pdf) with the published problem. Record the commit, scope, argument or counterexample, and any correction needed. A review of one claim leaves the others open.
 
 ## 1. Confirm the target
 
 - [ ] Compare the exact quantifiers with [Casselgren and Masre, Problem 3.1](https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf#page=8). Both bounds use the same order $n$, maximum degree exactly $\Delta$ and exponents $a<0<b$.
 - [ ] Check the edge, paths and stars. Check feasibility of every diameter used in the proposed formulas.
+- [ ] Follow the [proof guide](FINITE-PROOF.md). Compare the formulas, exact maximum degree and both attaining trees with the stated problem. Check the finite-distance interpretation of Mathlib’s extended eccentricity and the use of a finite alphabet in the reduction.
 - [ ] Compare the maximum and the leaf move with [Rupnik Poklukar, v1](https://arxiv.org/pdf/2612.16448v1), especially Lemma 3.1, Theorem 4.6 and Section 7. Identify precisely which steps are inherited.
 
 ## 2. Try to disprove the upper bound
@@ -27,10 +28,11 @@
 
 - [ ] Reproduce the [six-vertex case](ARITHMETIC.md#a-six-vertex-regression-case) by hand. The corrected minimum has degree three at the center. Confirm the second regression case by independent enumeration.
 - [ ] Check outward rounding in the repeated square roots and products, especially for negative coefficients after subtracting scores. Confirm unresolved comparisons raise an error.
-- [ ] Check that a clean run matches the saved [structural](evidence/structure.txt) and [grid](evidence/checks.txt) logs. Repeat the [Lean checks](lean/README.md) in a trusted environment and compare the formal statements with the paper. In particular, check which inputs to the numerical lemmas the tree argument must supply.
+- [ ] Check that a clean run matches the saved [structural](evidence/structure.txt) and [grid](evidence/checks.txt) logs. Repeat the [Lean checks](FINITE-PROOF.md#how-to-check-the-proof) in a trusted environment and compare the formal statements with the paper. Check the correspondence between the Python recurrence and the mathematical optimization independently.
 
 ## 5. Review stronger claims separately
 
+- [ ] Distinguish attainment of both bounds, which is formalized, from a classification of every maximizer or minimizer.
 - [ ] Check the arithmetic progressions and ties in Corollary 3. This is independent of the finite diameter scan.
 - [ ] Check the fixed-parameter limits, uniformity of the error terms and the feasible comparison constructions in Proposition 4 and Theorem 5.
 - [ ] Reproduce the tests from a clean clone. Confirm the PDF and the LaTeX text against one another after a clean build. Keep reviewer notes separate from automated test logs.

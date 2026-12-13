@@ -1,8 +1,8 @@
 # Sharp bounds for the degree–eccentricity index of trees
 
-**Research draft 0.2 · 13 December 2026 · Unreviewed · Partial formalization**
+**Finite proof 0.3 · Research draft 0.2 · 13 December 2026 · Awaiting independent review**
 
-Lean 4.29.0 checked **31 supporting statements**. The [verification record](evidence/lean.json) lists the source hashes and proof dependencies, and the [compiler log](evidence/lean-log.txt) records the module checks. The six original inequality statements are unchanged. The complete graph theorems and the asymptotics remain unverified in Lean.
+Lean 4.29.0 checked **both sharp finite bounds and the existence of a tree attaining each bound**. The [main theorem](FiniteBounds.lean#L3924) uses Mathlib’s finite simple trees. A [second file](ReadBack.lean) spells out the sum using Mathlib’s own degrees and eccentricities. See the [proof guide](FINITE-PROOF.md) and [verification record](evidence/finite-verification.json).
 
 For a tree $T$ with $n$ vertices and maximum degree **equal to** $\Delta$, consider
 
@@ -14,6 +14,12 @@ Here $d(v)$ is the degree and $e(v)$ is the greatest distance in edges from $v$ 
 
 [Rupnik Poklukar, Theorem 4.6 and Section 7, v1](https://arxiv.org/pdf/2612.16448v1) treats the upper bound for $b\ge1$. The parts of the draft to examine first are the extension of the upper bound to $0<b<1$ and the lower bound for all $b>0$. Priority remains unconfirmed.
 
+## What changed in 0.3
+
+The [single-file proof](FiniteBounds.lean) now derives the finite formulas from arbitrary trees and constructs extremal trees on $n$ vertices. The 175 public theorems include the main result and the single-edge case. A kernel replay and a separate check of the displayed sum passed. The older [31 supporting statements](lean/README.md) remain available as a historical record. The two counts overlap.
+
+The manuscript is still version 0.2. This proof record supersedes its formal verification notes. The classification of every equality case, diameter shortcuts, asymptotic results and correctness of the Python implementation remain outside the formal result.
+
 ## What changed in 0.2
 
 A fixed-precision calculation in the original demonstration solver could select the wrong witness for exponents extremely close to zero. The revised solver accepts exact rational inputs and stops if it cannot safely order two scores. See the [six-vertex example](ARITHMETIC.md#a-six-vertex-regression-case) and the [full scope of the checks](ARITHMETIC.md). The exhaustive twelve-pair results are unchanged. The finite proofs now use direct algebraic inequalities.
@@ -23,7 +29,7 @@ A fixed-precision calculation in the original demonstration solver could select 
 - Read the [nine-page draft](paper/tree-extrema.pdf), especially Sections 1 and 2. The [LaTeX source](paper/tree-extrema.tex) is a companion version. The PDF was rendered separately. A clean LaTeX build remains to be checked.
 - Use the [review checklist](REVIEW.md) to examine the claims in order of importance. The asymptotic results can be set aside during the first review.
 - Review the [two elementary inequalities](INEQUALITIES.md) in isolation, then inspect [all six sign deductions](check_inequalities.py).
-- See [what Lean checks](lean/README.md) for the formal statements, their assumptions and the remaining gaps. The two universal extremum theorems still need a complete formal proof.
+- Compare the [formal result and its hypotheses](FINITE-PROOF.md) with the two proposed finite formulas. The [review checklist](REVIEW.md) separates those claims from the stronger conclusions in the manuscript.
 - Review the [solver](tree_bounds.py) and the [independent small-tree tests](tests/test_independent.py).
 
 ## Reproduce the evidence
@@ -55,7 +61,7 @@ For the first command, the minimum rounds to 16.951629601947 at diameter 4 and t
 
 The separate labelled test uses exact integer scaling, a different enumeration and a different distance algorithm. The larger enumeration checks counts against [OEIS A000055](https://oeis.org/A000055), bounds the rounding error on the stated grid and compares radical coefficients when the error intervals overlap. The new solver reproduces all 2,064 pairs of optimal scores using exact expressions. Input decimals are interpreted as rationals. The displayed decimals are rounded. No finite test establishes the universal theorems or the asymptotics.
 
-The Python commands run from the repository root. Follow the [Lean instructions](lean/README.md) to check the proof modules locally. The verification uses the exact library versions recorded in the [manifest](lean/lake-manifest.json).
+Run the Python commands from the repository root. Follow the [Lean instructions](FINITE-PROOF.md#how-to-check-the-proof) to verify the finite bounds. The [root manifest](lake-manifest.json) pins the libraries used for this check.
 
 ## Python interface in 0.2
 

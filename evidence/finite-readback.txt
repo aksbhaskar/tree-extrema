@@ -1,0 +1,58 @@
+def TreeExtrema.Graph.score : {V : Type} → [Fintype V] → ℝ → ℝ → (G : SimpleGraph V) → [DecidableRel G.Adj] → ℝ :=
+fun {V} [Fintype V] a b G [DecidableRel G.Adj] => ∑ x, ↑(G.degree x) ^ a * ↑(G.eccent x).toNat ^ b
+def TreeExtrema.ProfilesDP.value : ℝ → ℝ → ℕ → ProfilesDP.Plan → ℝ :=
+fun a b H p =>
+  ∑ i ∈ Finset.range p.h, Rows.cost a H (p.m i) (p.m (i + 1)) (ProfilesDP.flag p i) * ↑(p.h + p.δ + i) ^ b +
+    ↑(p.m p.h) * ↑(p.h + p.δ + p.h) ^ b
+def TreeExtrema.Upper.value : ℝ → ℝ → ℕ → ℕ → ℕ → ℝ :=
+fun a b n c D => 2 * ↑D ^ b + Allocation.packed a b c (Upper.radii D) (n - (D + 1))
+def TreeExtrema.Upper.feasible : ℕ → ℕ → ℕ → Prop :=
+fun n c D => 2 ≤ D ∧ D + 1 + c ≤ n ∧ n ≤ D + 1 + (D - 1) * c
+def TreeExtrema.Rows.admissible : ℕ → ℕ → ℕ → Bool → Prop :=
+fun H m s z => 2 ≤ s ∧ if m = 1 then s ≤ H + 1 ∧ (z = true → s = H + 1) else s ≤ m * H ∧ (z = true → H + 1 ≤ s)
+def TreeExtrema.Rows.cost : ℝ → ℕ → ℕ → ℕ → Bool → ℝ :=
+fun a H m s z =>
+  if m = 1 then ↑s ^ a
+  else if z = true then Allocation.weight a H + Rows.balance a (m - 1) (s - H) else Rows.balance a m s
+structure TreeExtrema.ProfilesDP.Eligible (n H : ℕ) (p : ProfilesDP.Plan) : Prop
+number of parameters: 3
+fields:
+  TreeExtrema.ProfilesDP.Eligible.positive : 1 ≤ p.h
+  TreeExtrema.ProfilesDP.Eligible.parity : p.δ ≤ 1
+  TreeExtrema.ProfilesDP.Eligible.mark : p.j < p.h
+  TreeExtrema.ProfilesDP.Eligible.first : p.m 0 = 1 + p.δ
+  TreeExtrema.ProfilesDP.Eligible.wide : ∀ (i : ℕ), 1 ≤ i → i ≤ p.h → 2 ≤ p.m i
+  TreeExtrema.ProfilesDP.Eligible.order : ∑ i ∈ Finset.range (p.h + 1), p.m i = n
+  TreeExtrema.ProfilesDP.Eligible.row : ∀ i < p.h, Rows.admissible H (p.m i) (p.m (i + 1)) (ProfilesDP.flag p i)
+  TreeExtrema.ProfilesDP.Eligible.stop : ∀ (i : ℕ), p.h < i → p.m i = 0
+constructor:
+  TreeExtrema.ProfilesDP.Eligible.mk {n H : ℕ} {p : ProfilesDP.Plan} (positive : 1 ≤ p.h) (parity : p.δ ≤ 1)
+    (mark : p.j < p.h) (first : p.m 0 = 1 + p.δ) (wide : ∀ (i : ℕ), 1 ≤ i → i ≤ p.h → 2 ≤ p.m i)
+    (order : ∑ i ∈ Finset.range (p.h + 1), p.m i = n)
+    (row : ∀ i < p.h, Rows.admissible H (p.m i) (p.m (i + 1)) (ProfilesDP.flag p i))
+    (stop : ∀ (i : ℕ), p.h < i → p.m i = 0) : ProfilesDP.Eligible n H p
+@problem31 : ∀ {n Δ : ℕ},
+  2 ≤ Δ →
+    Δ < n →
+      ∀ {a b : ℝ},
+        a < 0 →
+          0 < b →
+            ∃ p D,
+              ProfilesDP.Eligible n (Δ - 1) p ∧
+                Upper.feasible n (Δ - 2) D ∧
+                  (∀ (q : ProfilesDP.Plan),
+                      ProfilesDP.Eligible n (Δ - 1) q →
+                        ProfilesDP.value a b (Δ - 1) p ≤ ProfilesDP.value a b (Δ - 1) q) ∧
+                    (∀ (d : ℕ),
+                        Upper.feasible n (Δ - 2) d → Upper.value a b n (Δ - 2) d ≤ Upper.value a b n (Δ - 2) D) ∧
+                      (∀ (V : Type) [inst : Fintype V] (G : SimpleGraph V) [inst_1 : DecidableRel G.Adj],
+                          G.IsTree →
+                            Fintype.card V = n →
+                              G.maxDegree = Δ →
+                                ProfilesDP.value a b (Δ - 1) p ≤ Graph.score a b G ∧
+                                  Graph.score a b G ≤ Upper.value a b n (Δ - 2) D) ∧
+                        (∃ F x, F.IsTree ∧ F.maxDegree = Δ ∧ Graph.score a b F = ProfilesDP.value a b (Δ - 1) p) ∧
+                          ∃ F x, F.IsTree ∧ F.maxDegree = Δ ∧ Graph.score a b F = Upper.value a b n (Δ - 2) D
+'TreeExtrema.problem31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeExtrema.problem31_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'restated' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,32 @@
+test_enclose_fractional_powers_by_integer_powering (test_certificates.CertifiedComparisons.test_enclose_fractional_powers_by_integer_powering) ... ok
+test_exact_ties (test_certificates.CertifiedComparisons.test_exact_ties) ... ok
+test_never_guess_at_limit (test_certificates.CertifiedComparisons.test_never_guess_at_limit) ... ok
+test_reference_grid_by_direct_nth_root (test_certificates.CertifiedComparisons.test_reference_grid_by_direct_nth_root) ... ok
+test_seven_vertex_false_tie (test_certificates.CertifiedComparisons.test_seven_vertex_false_tie) ... ok
+test_six_vertex_false_tie (test_certificates.CertifiedComparisons.test_six_vertex_false_tie) ... ok
+test_all_goals (test_certificates.SignChecks.test_all_goals) ... ok
+test_reject_bad_algebra (test_certificates.SignChecks.test_reject_bad_algebra) ... ok
+test_reject_bad_lifts (test_certificates.SignChecks.test_reject_bad_lifts) ... ok
+test_reject_missing_gap (test_certificates.SignChecks.test_reject_missing_gap) ... ok
+test_audit_through_10 (test_certificates.StructuralChecks.test_audit_through_10) ... ok
+test_invalid_edges (test_certificates.StructuralChecks.test_invalid_edges) ... ok
+test_invalid_rebalancing (test_certificates.StructuralChecks.test_invalid_rebalancing) ... ok
+test_dependencies (test_finite.FiniteAudit.test_dependencies) ... ok
+test_list_matches_public_theorems (test_finite.FiniteAudit.test_list_matches_public_theorems) ... ok
+test_missing_and_unchecked_inputs (test_finite.FiniteAudit.test_missing_and_unchecked_inputs) ... ok
+test_all_labelled_trees (test_independent.IndependentChecks.test_all_labelled_trees)
+Compare both extrema for all 18,248 labelled trees through n=7. ... ok
+test_every_marked_profile_through_12 (test_independent.IndependentChecks.test_every_marked_profile_through_12)
+Check the construction even for profiles the optimum would skip. ... ok
+test_paper_example (test_independent.IndependentChecks.test_paper_example)
+Reconstruct the two radical expressions without a decimal tolerance. ... ok
+test_coverage (test_lean_log.LeanLogTests.test_coverage) ... ok
+test_reject_incomplete_reports (test_lean_log.LeanLogTests.test_reject_incomplete_reports) ... ok
+test_reject_unsupported_axiom (test_lean_log.LeanLogTests.test_reject_unsupported_axiom) ... ok
+test_module_coverage (test_verification_scope.VerificationScope.test_module_coverage) ... ok
+test_reject_missing_and_extra_dependencies (test_verification_scope.VerificationScope.test_reject_missing_and_extra_dependencies) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.438s
+
+OK

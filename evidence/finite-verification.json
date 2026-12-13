@@ -1,0 +1,967 @@
+{
+  "version": "0.3.0",
+  "question": "Casselgren and Masre, Problem 3.1, Australasian Journal of Combinatorics 88 (2024), p. 219.",
+  "scope": "Sharp lower and upper bounds and attainment for finite simple trees of fixed order n >= 2 and exact maximum degree, with a < 0 and b > 0.",
+  "theorems": [
+    "TreeExtrema.problem31",
+    "TreeExtrema.problem31_edge"
+  ],
+  "restated": "ReadBack.lean expands the score into Mathlib degree and eccentricity. It derives its claim from TreeExtrema.problem31.",
+  "outsideScope": [
+    "Classification of all equality cases",
+    "Diameter shortcuts",
+    "Asymptotic results",
+    "Correctness of the Python implementation",
+    "Priority and peer review"
+  ],
+  "toolchain": "Lean (version 4.29.0, x86_64-w64-windows-gnu, commit 98dc76e3c0a9b856c9b98726b713fb04fab16740, Release)",
+  "dependencyRevisions": {
+    "mathlib": "8a178386ffc0f5fef0b77738bb5449d50efeea95",
+    "plausible": "83e90935a17ca19ebe4b7893c7f7066e266f50d3",
+    "LeanSearchClient": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+    "importGraph": "48d5698bc464786347c1b0d859b18f938420f060",
+    "proofwidgets": "3c52dee17f0cd89c1ec14de78920d1bdaa3d26b3",
+    "aesop": "7152850e7b216a0d409701617721b6e469d34bf6",
+    "Qq": "707efb56d0696634e9e965523a1bbe9ac6ce141d",
+    "batteries": "756e3321fd3b02a85ffda19fef789916223e578c",
+    "Cli": "7802da01beb530bf051ab657443f9cd9bc3e1a29"
+  },
+  "inputsSHA256": {
+    "FiniteBounds.lean": "b8359c8ab9bb126b2b881eaa89a38204c7528bf1ef213b7d44bdfed7ee5a97f8",
+    "ReadBack.lean": "b0e4314ceb364702ecc0edd717f7327441c2b7933e47f18656a9d86e66be7195",
+    "lakefile.toml": "24df4e9486c11f96dd7cddc259a0ceb882b9f6c38370d503112bf92abc7e16aa",
+    "lean-toolchain": "651c8accb402b0c071cd336e9d3dc0a55516b1bfb434ddc4801f14936785b1d2",
+    "lake-manifest.json": "38a5855c2eb6e9947027d693f8923e9a59ffd92c98010a68be9851921f9de425",
+    "verify_finite.py": "78cf255d01d3328769553667d12e23867939158c8b7274f3a9efe28f18d89fdc"
+  },
+  "verification": {
+    "standalone": {
+      "check": "Lean directly with warnings as errors",
+      "exitCode": 0,
+      "startUTC": "2026-12-13T09:35:45.548881+00:00",
+      "finishUTC": "2026-12-13T09:37:10.895432+00:00",
+      "log": "evidence/finite-axioms.txt",
+      "logSHA256": "4adc4fc10e74db97fbc838f4e8b6194566baa36a69b09ff85e0f32e0eaff13cb"
+    },
+    "final-build": {
+      "check": "Lake build of FiniteBounds",
+      "exitCode": 0,
+      "startUTC": "2026-12-13T09:37:11.053130+00:00",
+      "finishUTC": "2026-12-13T09:39:31.739223+00:00",
+      "log": "evidence/finite-build.txt",
+      "logSHA256": "b78b93e5c05e66eb8e228bde2e668bf2b18be78a8eac5dbf5794249dd26a04c1"
+    },
+    "final-replay": {
+      "check": "Lean kernel replay against imports",
+      "exitCode": 0,
+      "startUTC": "2026-12-13T09:39:31.741222+00:00",
+      "finishUTC": "2026-12-13T09:39:52.178065+00:00",
+      "log": "evidence/finite-replay.txt",
+      "logSHA256": "c463bc8744b0521ede6b6d3e6e5bb476d3b9b631a112ce0af6f9f6cab802c0c0"
+    },
+    "read-back": {
+      "check": "Restatement with standard graph operations",
+      "exitCode": 0,
+      "startUTC": "2026-12-13T09:39:52.342727+00:00",
+      "finishUTC": "2026-12-13T09:40:08.518233+00:00",
+      "log": "evidence/finite-readback.txt",
+      "logSHA256": "1a1f30f048762f66966dc4640740d5e17a0eb070c4d03b7581399b85b7b70bda"
+    },
+    "script-run": {
+      "check": "Reproduction with verify_finite.py and pinned local packages",
+      "exitCode": 0,
+      "startUTC": "2026-12-13T09:40:16.022078+00:00",
+      "finishUTC": "2026-12-13T09:41:46.692617+00:00",
+      "log": "evidence/finite-recheck.txt",
+      "logSHA256": "42f98f96ada067b027a0b830102aa09cb903d8370c36a3bdb89327bb85ca6975"
+    }
+  },
+  "logNote": "UTF-8 with LF line endings. A randomly generated directory in the reproduction log is labeled TEMP.",
+  "setting": "Windows, pinned local dependencies, warnings treated as errors in the proof and restatement. Replay uses the Lean kernel with the imported libraries.",
+  "python": {
+    "interpreter": "3.12.14",
+    "unitTests": 24,
+    "exitCode": 0,
+    "startUTC": "2026-12-13T09:43:17.469742+00:00",
+    "finishUTC": "2026-12-13T09:43:19.321746+00:00",
+    "log": "evidence/finite-tests.txt",
+    "logSHA256": "a9c2d4cca2b5f2bc41d621b3b0debc2f734cedcbc0df49df1661ce8ad42d509a",
+    "earlierEvidence": "The exhaustive grid and structural logs were reproduced on the unchanged solver and enumeration code. See evidence/python-recheck.json.",
+    "earlierLogHashes": {
+      "evidence/inequalities.txt": "65edacf803f3acfb2fa35a70763fc0332220a308e5fe5602ff1d80909af8fdac",
+      "evidence/diameters.txt": "46ca442a159c84f6f08226b90d95a7182d2c781735efa4d0af486391f7e6a804",
+      "evidence/checks.txt": "82b9cfb2e2251de5a953fe9e246e1825d932f60fca6f214c8d661fc58f4735f7",
+      "evidence/structure.txt": "00be5353babdf4ea5ef463331da3e06ca895921bc8e3c606cbbbefc7917799a9"
+    }
+  },
+  "publicTheorems": 175,
+  "allowedAxioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "declarationDependencies": {
+    "TreeExtrema.increment_lt_double": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.endpoint_gain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.balance_transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.drop_quarter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.marginal_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.marginal_distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.eccentricity_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.center_level_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.leaf_branch_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.move_bijection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.moved_diameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.child_exchange": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.retained_nondecrease": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.branch_eccentricity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Geometry.endpoint_eccentricities": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Allocation.merge_sites": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Allocation.packed_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Allocation.packed_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Allocation.balanced_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Allocation.balanced_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.LeafEvaluation.rest_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.LeafEvaluation.leaf_move_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.label": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.same_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.same_degree_sums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.same_degree_counts": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.transfer_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.same_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.diameter_short": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.improve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.maximizer_caterpillar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Reduction.reduce_to_spine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.overlap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.prefix_shared": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.identify": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.trunk": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.depth_limits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.off_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.project": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.spine_not_satellite": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.by_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.same_place": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.spine_ecc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.edge_test": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.caterpillar_depth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.spine_children": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.trunk_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.two_ends": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.satellite_ecc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.evaluate_fibre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.evaluate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.exact_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Spine.positive_diameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.common": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.from_depths": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.side_child": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.shallow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.rod_length": [
+      "propext"
+    ],
+    "TreeExtrema.Shape.twig_length": [
+      "propext"
+    ],
+    "TreeExtrema.Shape.prefix_rod": [
+      "propext"
+    ],
+    "TreeExtrema.Shape.rod_position": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.twig_position": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.mem_build": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.rod_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.built_diameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.built_caterpillar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.built_load": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Shape.realize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.pos_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.pos_distinct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.positions_set": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.radii_len": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.descending": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.packed_assignment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.candidate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.dominates": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.best_diameter": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Upper.sharp_upper": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rows.balance_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rows.fill": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rows.parts_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rows.minimize": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rows.realize_row": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.side_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.side_append": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.arm_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.arm_info": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.spine_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.arms_in": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.radius_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.ecc_le": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.level_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.side_parent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.center": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.arm_support": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.grow_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.grow_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.off_iff": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.next_layer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.next_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.level_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Levels.last_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.by_level": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.count_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.no_more": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.charge_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.evaluate_levels": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.choose_axis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.extract": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.ProfilesDP.read_back": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.valid_axis": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.option_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.option_side": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.select_rows": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.ready": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.mem_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.stage_exact": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.every_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.stage_prefix": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.entire_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.reconstructed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Assemble.realize_profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Lower.bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Lower.encodable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Lower.finite_minimum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Lower.has_plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Lower.sharp_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Bounds.single_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Bounds.both": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.longer": [
+      "propext"
+    ],
+    "TreeExtrema.Codes.irreflexive": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.unique_parent": [
+      "propext"
+    ],
+    "TreeExtrema.Codes.parent": [
+      "propext",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.dist_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.dist_refl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.edge_dist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.triangle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.path_length": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.word_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.word_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.word_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.up_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.down_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.neighbor_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.degree_count": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Codes.degree_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rooting.trace_length": [
+      "propext"
+    ],
+    "TreeExtrema.Rooting.root_word": [],
+    "TreeExtrema.Rooting.successor": [],
+    "TreeExtrema.Rooting.unique_names": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rooting.vertex_code": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rooting.parent_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rooting.spanning": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rooting.diameter_code": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Rooting.reindex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.walk_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.connected": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.walk_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.distance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.neighbors_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.graph_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.graph_degree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.graph_maximum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.graph_eccent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.score_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.predecessor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.encode_tree": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.translate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.Graph.realize_graph": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.problem31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.problem31_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "readBackDependencies": {
+    "TreeExtrema.problem31": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "TreeExtrema.problem31_edge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "restated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  }
+}
