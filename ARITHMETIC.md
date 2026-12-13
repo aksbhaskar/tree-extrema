@@ -72,4 +72,4 @@ The twelve-pair exhaustive grid uses a separate method. It floors scaled square 
 
 ## Limits
 
-The checks test reproducibility and the stated local deductions. The graph theorems still require independent review and formalization.
+The checks test reproducibility and the stated local deductions. The [Lean proof](FINITE-PROOF.md) covers both finite bounds and attainment. The statements and their interpretation still require independent review.

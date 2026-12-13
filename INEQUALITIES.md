@@ -1,6 +1,6 @@
 # Two elementary arguments for the finite proof
 
-These are the algebraic arguments used in Sections 1 and 2 of draft 0.2. See the [arithmetic checker](ARITHMETIC.md) and the [Lean candidates](lean/README.md). The graph operations still require their own proofs.
+These are the algebraic arguments used in Sections 2 and 3 of the [paper](paper/tree-extrema.pdf). See the [arithmetic checker](ARITHMETIC.md), the [supporting inequalities](lean/README.md) and the [complete finite proof](FINITE-PROOF.md).
 
 ## 1. Comparing increments without derivatives
 
@@ -28,9 +28,9 @@ $$
 g(e)\le (r-1)\big(r f(e)+f(e)\big)<2(r-1)f(D)=2g(D).
 $$
 
-The proposed Lean proof clears the denominator $f(D)^2$ and uses the same two comparisons.
+The Lean proof clears the denominator $f(D)^2$ and uses the same two comparisons.
 
-**Application to the leaf move.** Write $w=(s+1)^a>0$ for $s\ge 1$. Subtracting $2g(D)-g(e)$ from the lower estimate in Lemma 1 leaves
+**Application to the leaf move.** Write $w=(s+1)^a>0$ for $s\ge 1$. Subtracting $2g(D)-g(e)$ from the lower estimate in Lemma 2.3 leaves
 
 $$
 (s-1)\big(f(D+1)-f(e+1)\big)+w\big(f(D)-f(e)\big)>0.
@@ -38,7 +38,7 @@ $$
 
 This establishes the sign of the estimate once the tree argument has supplied it.
 
-**Application to sorting positions.** Equivalently, in Theorem 1 take $p>q$, $\eta=(2+q)^a-(2+p)^a$ and $a<0$. The change in the advantage of placing the larger group when eccentricity increases from $e$ to $e+1$ equals
+**Application to sorting positions.** In Theorem 2.4 take $p>q$, $\eta=(2+q)^a-(2+p)^a$ and $a<0$. The change in the advantage of placing the larger group when eccentricity increases from $e$ to $e+1$ equals
 
 $$
 (p-q)g(e+1)-\eta g(e).

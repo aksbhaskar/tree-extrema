@@ -1,577 +1,820 @@
 \documentclass[11pt]{article}
-\usepackage[margin=26mm]{geometry}
 \usepackage[T1]{fontenc}
-\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
 \usepackage{tikz}
-\usepackage{hyperref}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\setlength{\emergencystretch}{2em}
-\title{Sharp bounds for the degree-eccentricity index of trees}
-\author{A proposed solution to Problem 3.1 of Casselgren and Masre}
-\date{Research draft 0.2 \quad 13 December 2026}
+\usepackage{booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+% Some compact XeTeX installations lack the small optical sizes.
+% In that case scale the available Latin Modern outlines for scripts.
+\ifdefined\XeTeXversion
+  \IfFileExists{lmsy8.pfb}{}{%
+    \DeclareMathSizes{10}{10}{8}{6}
+    \DeclareFontFamily{OT1}{lmr}{}
+    \DeclareFontShape{OT1}{lmr}{m}{n}{<-9>rm-lmr8 <9-11.5>rm-lmr10 <11.5->rm-lmr12}{}
+    \DeclareFontFamily{OML}{lmm}{\skewchar\font=127 }
+    \DeclareFontShape{OML}{lmm}{m}{it}{<-9>lmmi8 <9-11.5>lmmi10 <11.5->lmmi12}{}
+    \DeclareFontFamily{OMS}{lmsy}{\skewchar\font=48 }
+    \DeclareFontShape{OMS}{lmsy}{m}{n}{<->lmsy10}{}
+  }
+\fi
+
+\newcommand{\T}{\mathcal{T}_{n,\Delta}}
+\newcommand{\D}{\mathcal{D}_{n,\Delta}}
+\newcommand{\PP}{\mathcal{P}_{n,\Delta}}
+\newcommand{\I}{I_{a,b}}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\DeclareMathOperator{\dist}{dist}
+\hypersetup{
+  pdftitle={Sharp bounds for the degree-eccentricity index of trees with prescribed maximum degree},
+  pdfauthor={Akshat Bhaskar},
+  pdfsubject={Extremal trees for negative degree exponents and positive eccentricity exponents}
+}
+
+\title{Sharp bounds for the degree-eccentricity index\\
+of trees with prescribed maximum degree}
+\author{Akshat Bhaskar}
+\date{December 13, 2026}
+
 \begin{document}
 \maketitle
 
-A tree has a unique path between every two vertices. Write $d(v)$ for the number of neighbors of $v$ and $e(v)$ for the greatest distance from $v$ to any vertex, measured in edges. Casselgren and Masre [1, Problem 3.1] ask for sharp bounds on
+\begin{abstract}
+We determine the minimum and maximum of $\sum_v d(v)^a e(v)^b$ over
+trees of given order and maximum degree, where $e(v)$ is the
+eccentricity of $v$ and $a<0<b$. For the maximum it suffices to
+compare one caterpillar for each feasible diameter. A comparison of
+two increments of the power function extends the reduction to
+$0<b<1$. For the minimum we give a recurrence on the sizes of the
+levels about the center. Marking one level enforces the prescribed
+maximum degree. For fixed maximum degree at least three we also
+determine the maximizing diameter up to a bounded error and obtain a
+two-term asymptotic formula for the minimum.
+\end{abstract}
 
+\section{Introduction}\label{sec:intro}
+
+Let $\T$ denote the family of trees on $n$ vertices with maximum degree
+exactly $\Delta$. Write $d(v)$ for the degree of a vertex $v$ and
+$e(v)=\max_{w\in V(T)}\dist_T(v,w)$ for its eccentricity. The general
+degree-eccentricity index of $T$ is
+\begin{equation}\label{eq:index}
+  \I(T)=\sum_{v\in V(T)}d(v)^a e(v)^b .
+\end{equation}
+Casselgren and Masre~\cite[Problem~3.1]{CM} asked for upper and lower
+bounds on~\eqref{eq:index} over $\T$ when $a<0$ and $b>0$. We retain
+these hypotheses throughout. For instance, $a=-1$ and $b=1$ give the
+inverse connective eccentricity index.
+
+Rupnik Poklukar~\cite[Theorem~4.6]{RP} determined the maximum for
+$b\ge1$. Her proof first moves a set of leaves to an endpoint of a
+longest path and then optimizes the attachment of leaves to that path.
+For $0<b<1$ the increments of $t^b$ decrease, so the comparison of
+increments in the first step reverses. The opposite endpoint of the
+path also gains one unit of eccentricity. Keeping this term in the
+comparison gives the same reduction for every $b>0$. We obtain the
+maximum in Theorem~\ref{thm:upper}.
+
+For the minimum, all vertices at a given distance from the center have
+the same eccentricity. Strict convexity then favors an even distribution
+of children within a level. This operation can lower the maximum degree.
+We reserve one vertex of degree $\Delta$ before balancing and show that
+the resulting level costs can all be attained in the same tree.
+Theorem~\ref{thm:lower} gives the minimum, and
+Proposition~\ref{prop:recurrence} gives a polynomial recurrence for it.
+
+Sections~\ref{sec:diameter} and~\ref{sec:minimum} concern the location
+of the extrema as $n$ varies. The maximizing diameter is linear in $n$.
+In contrast, a minimizing tree has radius of order $\log n$ and about
+$n/\sqrt{\log n}$ leaves, up to a constant factor.
+
+For $\Delta=1$ the only tree is the single edge, of index $2$.
+For $\Delta=2$ the only tree is the path. We henceforth take
+$3\le\Delta\le n-1$.
+
+\section{The maximum}\label{sec:maximum}
+
+Fix a longest path $P=u_0u_1\cdots u_D$ in $T$. The projection of a
+vertex $v$ onto $P$ is its unique nearest vertex on $P$.
+
+\begin{lemma}\label{lem:distance}
+If $v$ projects to $u_j$ and $\dist_T(v,u_j)=z$, then
+\begin{equation}\label{eq:ecc}
+   e(v)=z+\max\{j,D-j\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+A vertex $w$ projecting to $u_i$ is at distance at most
+$\min\{i,D-i\}$ from $u_i$, by maximality of $D$. The walk from $v$
+to $w$ via $u_j$ and $u_i$ therefore gives
 \[
-  I_{a,b}(T)=\sum_{v\in V(T)} d(v)^a\,e(v)^b,\qquad a<0,\quad b>0.
+  \dist_T(v,w)\le z+|j-i|+\min\{i,D-i\}
+             \le z+\max\{j,D-j\}.
+\]
+One of $u_0,u_D$ attains this bound.
+\end{proof}
+
+Put $f(t)=t^b$ and $g(t)=f(t+1)-f(t)$. The following estimate is
+useful even when $g$ is decreasing.
+
+\begin{lemma}\label{lem:increment}
+If $e>0$ and $e+1\le D\le 2e$, then $g(e)<2g(D)$.
+\end{lemma}
+\begin{proof}
+Let $r=(1+1/D)^b$. We have
+$1+1/e\le(1+1/D)^2$ and $e(1+1/D)<D$. Hence
+$f(e+1)\le r^2 f(e)$ and $rf(e)<f(D)$. Since $r>1$,
+\[
+   g(e)\le (r-1)\bigl(rf(e)+f(e)\bigr)
+       < 2(r-1)f(D)=2g(D). \qedhere
+\]
+\end{proof}
+
+A \emph{caterpillar} is a tree all of whose nonleaves lie on a path.
+
+\begin{lemma}\label{lem:caterpillar}
+Every maximizer of $\I$ in $\T$ is a caterpillar.
+\end{lemma}
+\begin{proof}
+We use the move of Rupnik Poklukar~\cite[Lemma~3.1]{RP}. Suppose that
+some nonleaf lies off $P$. Among such vertices choose $x$ farthest
+from $P$. Apart from its neighbor towards $P$, the vertex $x$ has
+$s\ge1$ neighbors, all leaves. Write $e=e(x)$. By
+Lemma~\ref{lem:distance}, each of these leaves has eccentricity $e+1$,
+so $e+1\le D\le 2e$.
+
+Detach the $s$ leaves from $x$ and attach them to $u_0$. The resulting
+tree belongs to $\T$, since the degrees of $x$ and $u_0$ are
+interchanged. Every vertex that was not moved retains its distances to
+$u_0$ and $u_D$. Its eccentricity therefore cannot decrease, by
+Lemma~\ref{lem:distance}. The new eccentricity of $u_0$ is $D$, and
+the moved leaves and $u_D$ all have eccentricity $D+1$.
+
+The change in the index is consequently at least
+\begin{align*}
+   &s\bigl(f(D+1)-f(e+1)\bigr)
+      -\bigl(1-(s+1)^a\bigr)\bigl(f(D)-f(e)\bigr)+g(D)\\
+   &\qquad\ge 2g(D)-g(e)+(s+1)^a\bigl(f(D)-f(e)\bigr)>0 .
+\end{align*}
+Here the last term in the first line is the gain at $u_D$. The first
+inequality uses $s\ge1$ and the strict inequality follows from
+Lemma~\ref{lem:increment}. Thus $T$ cannot maximize the index.
+\end{proof}
+
+\subsection{Leaf allocation on the path}
+
+Let $c=\Delta-2$ and $K=n-D-1$. Each internal vertex of $P$ can
+support at most $c$ additional leaves. At least one vertex must support
+exactly $c$ of them. Thus a caterpillar of diameter $D$ in $\T$ exists
+if and only if $c\le K\le c(D-1)$, or equivalently
+\begin{equation}\label{eq:diameters}
+  D\in\D=\left\{D\in\mathbb Z:
+    \ceil{\frac{n+\Delta-3}{\Delta-1}}\le D\le n-\Delta+1\right\}.
+\end{equation}
+List the internal vertices in the order $u_1,u_{D-1},u_2,u_{D-2},\ldots$,
+stopping when each has appeared once. At the $j$th position set
+\[
+   e_j=D-\ceil{j/2}, \qquad
+   t_j=\min\{c,\max\{0,K-c(j-1)\}\}.
+\]
+Write $C_D$ for the tree formed by attaching $t_j$ leaves at position
+$j$. All these leaves are attached at internal vertices, so $P$ is
+still a longest path.
+
+\begin{theorem}\label{thm:upper}
+For each $D\in\D$ put
+\begin{equation}\label{eq:upper}
+  U_D=2D^b+\sum_{j=1}^{D-1}
+         \bigl((2+t_j)^a e_j^b+t_j(e_j+1)^b\bigr).
+\end{equation}
+Then $\max_{T\in\T}\I(T)=\max_{D\in\D}U_D$. Equality holds precisely
+for the trees isomorphic to $C_D$ for some maximizing $D$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:caterpillar} it suffices to optimize over caterpillars.
+Fix their diameter $D$ and let $k_j$ be the actual number of leaves
+attached at position $j$. Formula~\eqref{eq:ecc} gives the sum
+in~\eqref{eq:upper} with $t_j$ replaced by $k_j$.
+
+At a position of eccentricity $e$ with $k$ attached leaves, one more
+leaf increases the sum by
+\[
+   M(e,k)=f(e+1)-\eta_{k+2} f(e),
+   \qquad \eta_m=m^a-(m+1)^a .
+\]
+Strict convexity of $t^a$ on $(0,\infty)$ implies that $\eta_m$
+decreases strictly. In particular $M(e,k)$ increases strictly with $k$.
+Writing $A=2^a$, for $m\ge2$ we also have
+\begin{equation}\label{eq:quarter}
+   0<\eta_m\le 2^a-3^a<A-A^2\le \tfrac14 ,
+\end{equation}
+since $3^a>4^a$. Lemma~\ref{lem:increment} with $D=e+1$ now yields
+\[
+   M(e+1,k)-M(e,k)=g(e+1)-\eta_{k+2}g(e)>0.
 \]
 
-Fix the number $n$ of vertices and require the largest degree to equal $\Delta$. Leaves carry the greatest degree weight. Moving them farther apart raises the distance factor, but changing their positions can also change the degrees of their neighbors.
+If $e_i>e_j$ but $k_i<k_j$, exchanging the counts gives a positive
+gain $\sum_{k=k_i}^{k_j-1}(M(e_i,k)-M(e_j,k))$. We may therefore
+arrange the counts in nonincreasing order, with arbitrary choices
+between positions of equal eccentricity. If two positions $i<j$ have
+$0<k_j\le k_i<c$, transferring one leaf from $j$ to $i$ gives a gain
+$M(e_i,k_i)-M(e_j,k_j-1)>0$. A position already supporting $c$
+leaves is unaffected.
 
-\subsubsection*{Two exact constructions}
+It follows that there is at most one partially filled position and
+that the sorted counts are exactly the $t_j$. Only one reflected pair
+can have unequal counts, and reversing $P$ interchanges that pair.
+This proves the equality statement as well as the bound.
+\end{proof}
 
-\textbf{Maximum.} Start with a path. Add leaves next to its ends, filling one position to degree $\Delta$ before moving inward. A comparison over the possible path lengths gives the exact maximum and all trees attaining it. The proof covers the concave range $0<b<1$ left open in [2].
+\section{The minimum}\label{sec:lower}
 
-\textbf{Minimum.} Count vertices by distance from the center. Within each level, divide the children as evenly as possible after reserving one vertex of degree $\Delta$ somewhere in the tree. A finite recurrence chooses the level sizes. Every allowed choice is realizable, so the lower bound is sharp.
+Write the diameter as $D=2h+\delta$, where $\delta\in\{0,1\}$, and put
+$R=h+\delta$. The middle of a longest path consists of a single vertex
+if $\delta=0$ and the two endpoints of an edge if $\delta=1$. Denote
+this set by $Z$. By~\eqref{eq:ecc},
+\begin{equation}\label{eq:levels}
+   e(v)=R+\dist_T(v,Z).
+\end{equation}
+Indeed, $\max\{j,D-j\}=R+\dist_T(u_j,Z)$. Thus $Z$ is the center of
+$T$ and $R$ is its radius. A vertex is at \emph{level} $i$ if its
+distance to $Z$ is $i$. Each positive level through $h$ contains at
+least two vertices, one on each side of a longest path.
 
-\subsubsection*{A case that can be checked by hand}
+Put $H=\Delta-1$. Except at a single center, a vertex with $k$ children
+has degree $1+k$, where children are neighbors one level farther from
+$Z$. At a double center the edge joining the two centers accounts for
+the extra unit of degree. For $m\ge1$ and $s\ge0$, write $s=mq+r$
+with $0\le r<m$, and define
+\begin{equation}\label{eq:balanced}
+   B(m,s)=(m-r)(q+1)^a+r(q+2)^a .
+\end{equation}
+This is the sum of the degree weights obtained by distributing $s$
+children as evenly as possible among $m$ vertices that each have one
+other neighbor.
 
-Take $n=12$, $\Delta=4$, $a=-1$ and $b=1/2$. The hollow vertices are leaves.
+\begin{definition}\label{def:profile}
+A \emph{marked profile} is a tuple $p=(h,\delta,j,m_0,\ldots,m_h)$
+of nonnegative integers such that $h\ge1$, $\delta\in\{0,1\}$,
+$0\le j<h$, and
+\begin{equation}\label{eq:widths}
+   m_0=1+\delta,\qquad m_i\ge2\ (1\le i\le h),\qquad
+   \sum_{i=0}^h m_i=n .
+\end{equation}
+The widths $m_i$ count the vertices at each level. The mark $j$
+specifies a level at which degree $\Delta$ is required. Other levels
+may also attain it.
+\end{definition}
 
+For $i<h$ put $m=m_i$ and $s=m_{i+1}$. We call $p$
+\emph{admissible} if every such pair satisfies the corresponding
+condition below. The last column defines the cost $B_i(p)$.
 \begin{center}
-\begin{tikzpicture}[x=0.029cm,y=0.029cm]
-
-\coordinate (p0x0) at (0,0);
-
-\coordinate (p0x1) at (-35,16);
-
-\coordinate (p0x2) at (35,16);
-
-\coordinate (p0x3) at (-35,-16);
-
-\coordinate (p0x4) at (35,-16);
-
-\coordinate (p0x5) at (-62,31);
-
-\coordinate (p0x6) at (-67,8);
-
-\coordinate (p0x7) at (62,31);
-
-\coordinate (p0x8) at (67,8);
-
-\coordinate (p0x9) at (-62,-31);
-
-\coordinate (p0x10) at (-67,-8);
-
-\coordinate (p0x11) at (64,-30);
-
-\draw[thick] (p0x0) -- (p0x1);
-
-\draw[thick] (p0x0) -- (p0x2);
-
-\draw[thick] (p0x0) -- (p0x3);
-
-\draw[thick] (p0x0) -- (p0x4);
-
-\draw[thick] (p0x1) -- (p0x5);
-
-\draw[thick] (p0x1) -- (p0x6);
-
-\draw[thick] (p0x2) -- (p0x7);
-
-\draw[thick] (p0x2) -- (p0x8);
-
-\draw[thick] (p0x3) -- (p0x9);
-
-\draw[thick] (p0x3) -- (p0x10);
-
-\draw[thick] (p0x4) -- (p0x11);
-
-\draw[thick,fill=black] (p0x0) circle (2.2pt);
-
-\draw[thick,fill=black] (p0x1) circle (2.2pt);
-
-\draw[thick,fill=black] (p0x2) circle (2.2pt);
-
-\draw[thick,fill=black] (p0x3) circle (2.2pt);
-
-\draw[thick,fill=black] (p0x4) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x5) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x6) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x7) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x8) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x9) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x10) circle (2.2pt);
-
-\draw[thick,fill=white] (p0x11) circle (2.2pt);
-
-\node at (0,-55) {Minimum, diameter 4};
-
-\coordinate (p245x0) at (148.7,0);
-
-\coordinate (p245x1) at (170.1,0);
-
-\coordinate (p245x2) at (191.5,0);
-
-\coordinate (p245x3) at (212.9,0);
-
-\coordinate (p245x4) at (234.3,0);
-
-\coordinate (p245x5) at (255.7,0);
-
-\coordinate (p245x6) at (277.1,0);
-
-\coordinate (p245x7) at (298.5,0);
-
-\coordinate (p245x8) at (319.9,0);
-
-\coordinate (p245x9) at (341.3,0);
-
-\coordinate (p245x10) at (170.1,25);
-
-\coordinate (p245x11) at (170.1,-25);
-
-\draw[thick] (p245x0) -- (p245x1);
-
-\draw[thick] (p245x1) -- (p245x2);
-
-\draw[thick] (p245x2) -- (p245x3);
-
-\draw[thick] (p245x3) -- (p245x4);
-
-\draw[thick] (p245x4) -- (p245x5);
-
-\draw[thick] (p245x5) -- (p245x6);
-
-\draw[thick] (p245x6) -- (p245x7);
-
-\draw[thick] (p245x7) -- (p245x8);
-
-\draw[thick] (p245x8) -- (p245x9);
-
-\draw[thick] (p245x1) -- (p245x10);
-
-\draw[thick] (p245x1) -- (p245x11);
-
-\draw[thick,fill=white] (p245x0) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x1) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x2) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x3) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x4) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x5) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x6) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x7) circle (2.2pt);
-
-\draw[thick,fill=black] (p245x8) circle (2.2pt);
-
-\draw[thick,fill=white] (p245x9) circle (2.2pt);
-
-\draw[thick,fill=white] (p245x10) circle (2.2pt);
-
-\draw[thick,fill=white] (p245x11) circle (2.2pt);
-
-\node at (245,-55) {Maximum, diameter 9};
-
-\end{tikzpicture}
-\end{center}
-
-At the minimum, seven leaves have eccentricity four. The center has degree four, and its four neighbors have degrees $3,3,3,2$. At the maximum, all four leaves have eccentricity nine. Summing the contributions in the two drawings gives
-
-\[
-  14+\frac{\sqrt{2}}{4}+\frac{3\sqrt{3}}{2}\ \le\ I_{-1,1/2}(T)\ \le\ 12+\frac{3\sqrt{2}}{2}+\sqrt{5}+\sqrt{6}+\sqrt{7}.
-\]
-
-The finite proofs occupy Sections 1 and 2. Sections 3 and 4 give additional asymptotic results for fixed exponents and fixed maximum degree. The last page records the checks and sources.
-
-\section*{1. The upper bound}
-
-\subsection*{Why the maximizing tree has a spine}
-
-For $n=2$ the only tree is an edge. For $n\ge3$ and $\Delta=2$ the only tree is a path. In both cases the two bounds coincide. Henceforth $3\le\Delta\le n-1$. The diameter $D$ is the length of a longest path. A caterpillar is a tree in which all nonleaves lie on one path.
-
-\subsubsection*{Distances from a longest path}
-
-Fix a longest path $P=u_0\cdots u_D$. If $v$ meets $P$ first at $u_j$ and lies $z$ edges from it, then
-
-\[
-  e(v)=z+\max(j,D-j).  \tag{1}
-\]
-
-Indeed, another vertex meeting $P$ at $u_i$ has distance at most $\min(i,D-i)$ from $u_i$, since otherwise one endpoint gives a path longer than $D$. The walk via $u_j$ and $u_i$ has length at most $z+|j-i|+\min(i,D-i)$, which is at most the right side of (1). One endpoint attains it.
-
-\subsubsection*{The extra contribution from the far endpoint}
-
-\textbf{Lemma 1.} Every maximizer is a caterpillar. The leaf move below follows [2, Lemma 3.1]. Keeping the contribution from $u_D$ makes the argument work for every $b>0$.
-
-If a nonleaf lies off $P$, take one, $x$, at greatest distance from $P$. Besides its neighbor toward $P$, it has $s\ge1$ neighbors, all leaves. Write $e=e(x)$, $f(t)=t^b$ and $g(t)=f(t+1)-f(t)$. By (1), each of these leaves has eccentricity $e+1$, so $D/2\le e<D$.
-
-\begin{center}
-\begin{tikzpicture}[x=0.73cm,y=0.64cm,thick]
-\foreach \offset in {0,9}{
-  \begin{scope}[xshift=\offset cm]
-    \draw (0,0)--(6,0) (3,0)--(3,1);
-    \foreach \i in {0,...,6}{\fill (\i,0) circle (2pt);}
-    \fill (3,1) circle (2pt) node[right] {$x$};
-    \node[below] at (0,0) {$u_0$};
-    \node[below] at (6,0) {$u_6$};
-    \ifnum\offset=0
-       \draw (3,1)--(3,2); \fill (3,2) circle (2pt) node[right] {$y$};
-    \else
-       \draw (0,0)--(-1,0); \fill (-1,0) circle (2pt) node[above] {$y$};
-    \fi
-  \end{scope}
-}
-\end{tikzpicture}
-\end{center}
-
-Here $s=1$. Moving $y$ from $x$ to $u_0$ raises the eccentricity of $u_6$ from six to seven. Its gain supplies the extra $g(D)$ in the estimate.
-
-Move those $s$ leaves from $x$ to $u_0$. This swaps the degrees of $x$ and $u_0$. Unmoved vertices retain their distances to both endpoints, so (1) precludes any loss of eccentricity. Now $u_0$ has eccentricity $D$, and $u_D$ and the moved leaves have eccentricity $D+1$. The gain is at least
-
-\[
-  s[f(D+1)-f(e+1)]-[1-(s+1)^a][f(D)-f(e)]+g(D).
-\]
-
-Replacing $s$ by one in the first term gives the lower bound
-
-\[
-  2g(D)-g(e)+(s+1)^a[f(D)-f(e)].  \tag{2}
-\]
-
-Put $r=f(D+1)/f(D)>1$. Since $D\le 2e$ and $e+1\le D$, we have
-
-\[
-  (e+1)D^2\le e(D+1)^2,\qquad e(D+1)<D^2.
-\]
-
-Raise both comparisons to power $b$. Then $f(e+1)\le r^2 f(e)$ and $r f(e)<f(D)$. Thus
-
-\[
-  g(e)\le(r-1)[r f(e)+f(e)]<2(r-1)f(D)=2g(D).
-\]
-
-Expression (2) is positive. A maximizer therefore has only leaves off its longest path.
-
-\subsection*{The exact upper bound}
-
-Set $c=\Delta-2$ and $K=n-D-1$. Each of the $D-1$ internal positions can take $c$ extra leaves. An allocation attaining degree $\Delta$ exists precisely when $c\le K\le c(D-1)$. Order the positions from the ends inward, $u_1,u_{D-1},u_2,u_{D-2},\ldots$, listing each once.
-
-\textbf{Theorem 1.} In this order put $t_j=\min(c,\max(0,K-c(j-1)))$ and $e_j=D-\lceil j/2\rceil$. The sharp upper bound is the largest of the following values over the indicated integers $D$.
-
-\[
-  U_D=2D^b+\sum_{j=1}^{D-1}\left[(2+t_j)^a e_j^b+t_j(e_j+1)^b\right],  \tag{3}
-\]
-
-\[
-  \left\lceil\frac{n+\Delta-3}{\Delta-1}\right\rceil\le D\le n-\Delta+1.
-\]
-
-Every maximizing tree is obtained by attaching these $t_j$ leaves for a maximizing $D$, up to isomorphism. This extends the construction of [2, Theorem 4.6] to all $b>0$.
-
-\subsubsection*{Proof by successive leaf gains}
-
-On a caterpillar, leaves at internal positions preserve the diameter. Formula (1) gives (3) for the actual counts. At eccentricity $e$ with $t$ extra leaves the next leaf adds
-
-\[
-  M(e,t)=f(e+1)-\delta_{t+2}f(e),\qquad \delta_m=m^a-(m+1)^a.
-\]
-
-The transfer inequality of Section 2 at degrees $m,m+2$ shows that $\delta_m$ decreases strictly, so $M(e,t)$ increases strictly in $t$. For $m\ge2$ and $A=2^a$,
-
-\[
-  \delta_m\le 2^a-3^a<A-A^2\le 1/4.
-\]
-
-The middle inequality uses $3^a>4^a$. Applying the end of Lemma 1 with $D=e+1$ gives $g(e)<2g(e+1)$. Consequently
-
-\[
-  M(e+1,t)-M(e,t)=g(e+1)-\delta_{t+2}g(e)>0.
-\]
-
-Swap any two inverted counts. Summing the gains between the counts gives a strict improvement if the eccentricities differ, and equality otherwise. Thus we may sort the counts in decreasing order.
-
-Two partial sites allow a strict gain by moving a leaf from the later to the earlier. The receiving count exceeds the donating count after removal. A full site remains, preserving $\Delta$. With at most one partial site, at most one reflected pair has unequal counts. Reversing the path exchanges it, proving the claim.
-
-\subsubsection*{Why the diameter comparison matters}
-
-Add one vertex to the first example, keeping $\Delta=4$, $a=-1$ and $b=1/2$. The best diameter is still nine, even though ten is now feasible. Formula (3) gives these rounded values.
-
-\begin{center}\small
-\begin{tabular}{lrrrrrr}\hline
-Diameter & 5 & 6 & 7 & 8 & 9 & 10\\
-Index & 21.42677 & 22.65313 & 23.41213 & 23.97900 & \textbf{23.98122} & 23.94081\\\hline
+\begin{tabular}{@{}lll@{}}
+\toprule
+Level $i$ & Condition & $B_i(p)$\\
+\midrule
+$m=1$ & $s\le\Delta$, with equality if $i=j$ & $s^a$\\
+$m\ge2$, $i\ne j$ & $s\le mH$ & $B(m,s)$\\
+$m\ge2$, $i=j$ & $H+1\le s\le mH$ & $\Delta^a+B(m-1,s-H)$\\
+\bottomrule
 \end{tabular}
 \end{center}
+Set $B_h(p)=m_h$ and let $\PP$ be the set of admissible profiles.
+The term $H+1$ ensures that when one vertex receives $H$ children,
+another vertex can continue the other arm of a diameter.
 
-\section*{2. The lower bound}
+\begin{theorem}\label{thm:lower}
+The minimum of the index over $\T$ is
+\begin{equation}\label{eq:lower}
+    \min_{p\in\PP} L(p),\qquad
+    L(p)=\sum_{i=0}^h (h+\delta+i)^b B_i(p).
+\end{equation}
+For every $p\in\PP$ there is a tree in $\T$ of diameter $2h+\delta$
+and index $L(p)$.
+\end{theorem}
 
-\subsection*{A sharp lower bound from level sizes}
+\begin{proof}
+Take $T\in\T$ and mark the level of a vertex of degree $\Delta$.
+The last level consists of leaves, so the mark occurs before it.
+The actual widths satisfy~\eqref{eq:widths}. The bounds on $s$ follow
+from the degree constraint, except possibly the lower bound in the
+marked row. At each nonsingleton level before the last, two distinct
+vertices have children along a longest path. If one vertex has $H$
+children, at least one other has a child, as required.
 
-For each integer $2\le D\le n-1$ write $D=2h+\delta$ with $\delta\in\{0,1\}$ and set $R=h+\delta$. The middle of a diameter consists of one vertex if $\delta=0$ and the endpoints of one edge if $\delta=1$. Call this set $C$. Let $m_i$ be the number of vertices at distance $i$ from $C$.
-
-By (1), every vertex at level $i$ has eccentricity $R+i$. Indeed, $\max(j,D-j)$ equals $R$ plus the distance of $u_j$ to $C$. This also shows that $C$ is precisely the center, the set of vertices of smallest eccentricity. The deepest level is $h$, and the two ends of a diameter give two vertices at each positive level.
-
-\subsubsection*{Admissible sizes and child counts}
-
-Consider integer lists satisfying
-
+Fix the child counts at a level, keeping the chosen maximum-degree
+vertex fixed if present. If two of the remaining degrees are $x$ and
+$y$ with $y\ge x+2$, strict convexity gives
 \[
-  m_0=1+\delta,\qquad m_i\ge2\quad(1\le i\le h),\qquad \sum_{i=0}^h m_i=n.  \tag{4}
+    (x+1)^a+(y-1)^a<x^a+y^a .
+\]
+Transferring one unit from $y$ to $x$ decreases the sum of squared
+degrees by $2(y-x-1)$. Repeating this numerical operation therefore
+terminates with the free counts differing by at most one. Their
+contribution is given by~\eqref{eq:balanced}. At a single center the
+degree is forced to be $s$. Hence the sum of the degree weights at
+level $i$ is at least $B_i(p)$. By~\eqref{eq:levels}, $\I(T)\ge L(p)$.
+
+Conversely, let $p$ be admissible. At a single center assign all $s$
+children to that vertex. At a marked nonsingleton level assign $H$
+children to one vertex and balance the remaining $s-H$ among the other
+$m-1$ vertices. At an unmarked nonsingleton level balance all $s$
+children. The upper bounds in the table imply that no capacity is
+exceeded. At every nonsingleton level before the last, at least two
+counts are positive. In the unmarked case this follows from $m,s\ge2$,
+and in the marked case from $s-H\ge1$.
+
+Choose two vertices of positive count at each of these levels and two
+arbitrary vertices at the last level. Join corresponding chosen vertices
+at consecutive levels to form two paths. Start them at the same vertex
+for a single center, or at opposite endpoints of the central edge for
+a double center. Assign the other children to the remaining places
+in any order. Each vertex outside $Z$ has one parent and the subgraph
+on $Z$ is connected and acyclic, so the resulting graph is a tree.
+
+The chosen paths give a path of length $2h+\delta$. No pair of
+vertices can be farther apart, by the walk through $Z$. This gives
+the required diameter, and~\eqref{eq:levels} gives precisely the
+eccentricities used in~\eqref{eq:lower}. The mark ensures that the
+maximum degree is $\Delta$. All the level costs are attained, proving
+the assertion.
+\end{proof}
+
+\begin{remark}
+For $n=6$, $\Delta=4$ and $D=3$ the two central vertices have four
+children between them. An unconstrained balance gives degrees $3,3$.
+Marking the central level gives degrees $4,2$, and the resulting index
+is $2^b(4^a+2^a)+4\cdot3^b$.
+\end{remark}
+
+\subsection{Computing the minimum}
+
+\begin{proposition}\label{prop:recurrence}
+After tabulating the powers, the minimum in~\eqref{eq:lower} can be
+computed in $O(n^5)$ arithmetic operations and comparisons, using
+$O(n^2)$ storage for the values.
+\end{proposition}
+\begin{proof}
+Fix $2\le D\le n-1$. Let $F_i(u,m,z)$ be the least cost of the levels
+strictly before $i$ when $u$ vertices have been placed through level
+$i$, the current width is $m$, and $z\in\{0,1\}$ records whether an
+earlier level has been marked. Start with
+$F_0(1+\delta,1+\delta,0)=0$, taking all other initial values to be
+$+\infty$.
+
+For $i<h$, let $C_w(m,s)$ be the cost of a transition from width $m$
+to width $s$, with level $i$ marked if $w=1$. Use the table following
+Definition~\ref{def:profile}, and set $C_w(m,s)=+\infty$ when the
+conditions fail. For $s\ge2$, $u\le n$ and $z'\in\{0,1\}$ the
+recurrence is
+\[
+   F_{i+1}(u,s,z')=
+   \min_{\substack{1\le m\le u-s\\ z,w\in\{0,1\},\ z+w=z'}}
+   \bigl\{F_i(u-s,m,z)+(R+i)^b C_w(m,s)\bigr\}.
+\]
+An empty minimum is $+\infty$.
+For the fixed diameter the answer is
+$\min_m\{F_h(n,m,1)+mD^b\}$. Minimize also over $D$.
+
+The construction in Theorem~\ref{thm:lower} shows that the feasibility
+of a completion depends only on the widths and the mark. Thus no
+parent identities need be recorded. There are $O(n)$ choices for
+each of $D,i,u,m,s$ and at most two choices for each flag. For one
+diameter only consecutive layers of $F$ need be stored. This counts
+exact real comparisons.
+\end{proof}
+
+\begin{example}\label{ex:small}
+Take $n=12$, $\Delta=4$, $a=-1$ and $b=1/2$. In the minimizing
+profile the widths are $(1,4,7)$ and the center is marked. The four
+vertices at distance one from it have degrees $3,3,3,2$. The maximizing
+caterpillar has diameter nine, with both extra leaves attached at the
+first internal vertex. Evaluating~\eqref{eq:lower} and~\eqref{eq:upper}
+gives
+\[
+  14+\frac{\sqrt 2}{4}+\frac{3\sqrt 3}{2}
+  \ \le\ I_{-1,1/2}(T)\ \le\
+  12+\frac{3\sqrt 2}{2}+\sqrt 5+\sqrt 6+\sqrt 7 .
+\]
+The two trees are shown in Figure~\ref{fig:trees}.
+\end{example}
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,
+    vertex/.style={circle,fill=black,inner sep=1.65pt},
+    leaf/.style={circle,draw,fill=white,inner sep=1.5pt},
+    line width=0.5pt]
+  \begin{scope}
+    \coordinate (z) at (0,0);
+    \foreach \i/\x/\y in {1/-1/.55,2/1/.55,3/-1/-.55,4/1/-.55}{
+      \coordinate (v\i) at (\x,\y);
+      \draw (z) -- (v\i);
+    }
+    \foreach \i/\x/\y in {1/-1.92/1.1,1/-2/.27,2/1.92/1.1,
+                          2/2/.27,3/-1.92/-1.1,3/-2/-.27,4/1.92/-1.1}
+      \draw (v\i) -- (\x,\y) node[leaf] {};
+    \foreach \p in {z,v1,v2,v3,v4} \node[vertex] at (\p) {};
+    \node at (0,-1.67) {\small Minimum, $D=4$};
+  \end{scope}
+  \begin{scope}[xshift=4.1cm]
+    \draw (0,0) -- (6.3,0);
+    \foreach \i in {1,...,8} \node[vertex] at (0.7*\i,0) {};
+    \foreach \x in {0,6.3} \node[leaf] at (\x,0) {};
+    \foreach \y in {-1,1} \draw (0.7,0) -- (0.7,\y) node[leaf] {};
+    \node at (3.15,-1.67) {\small Maximum, $D=9$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Extremal trees in Example~\ref{ex:small}. Open circles denote leaves.}
+\label{fig:trees}
+\end{figure}
+
+\section{The maximizing diameter}\label{sec:diameter}
+
+The largest feasible diameter need not give the largest index.
+For instance, change the order in Example~\ref{ex:small} to $13$,
+keeping $\Delta=4$, $a=-1$ and $b=1/2$. In increasing order of
+$D=5,\ldots,10$, formula~\eqref{eq:upper} gives, to five decimal places,
+\[
+   21.42677,\quad 22.65313,\quad 23.41213,\quad
+   23.97900,\quad 23.98122,\quad 23.94081 .
+\]
+The optimum occurs at $D=9$. We first reduce the number of comparisons
+when $b=1$, a case raised in~\cite[Section~7]{RP}, and then locate the
+optimum asymptotically for all $b>0$.
+
+Retain $c=\Delta-2$ and $A=2^a$. Write
+\[
+  K=n-D-1=cq+r,\qquad 0\le r<c,\qquad
+  W_s=s+(s+2)^a-A,\qquad W=W_c .
+\]
+There are $q$ fully occupied positions and at most one further
+occupied position. Since
+$W_s=\sum_{k=0}^{s-1}(1-\eta_{k+2})$, inequality~\eqref{eq:quarter}
+implies $W/c>3/4$.
+
+\begin{proposition}\label{prop:linear}
+If $b=1$, all maximizing diameters can be found by comparing at most
+$4(\Delta-2)$ values of $U_D$.
+\end{proposition}
+\begin{proof}
+We have $\sum_{j=1}^q\ceil{j/2}=\floor{(q+1)^2/4}$. Substituting
+in~\eqref{eq:upper} gives
+\begin{align}
+  U_D={}&2D+A\bigl(D(D-1)-\floor{D^2/4}\bigr)+K \notag\\
+        &+W\bigl(qD-\floor{(q+1)^2/4}\bigr)
+          +W_r\bigl(D-\ceil{(q+1)/2}\bigr).
+          \label{eq:linear}
+\end{align}
+On a fixed residue class of $D$ modulo $2c$, the remainder $r$
+is constant and $q$ is affine in $D$ with fixed parity. Both floor
+corrections and the ceiling correction are constant on that class.
+Thus~\eqref{eq:linear} is a quadratic in $D$ with leading coefficient
+\[
+   \frac{3A}{4}-W\left(\frac{1}{c}+\frac{1}{4c^2}\right)<0 .
+\]
+In each nonempty class take the two feasible terms bracketing the
+vertex of the quadratic, or the nearest endpoint if the vertex is
+outside the feasible interval. Strict concavity excludes every other
+term. This preserves ties and uses at most two terms in each of $2c$
+classes.
+\end{proof}
+
+For the rest of this section fix $\Delta,a,b$ and let $n\to\infty$.
+For $1/(c+1)\le x\le1$ define
+\[
+  \gamma=1+\frac{1}{2c},\qquad
+  y(x)=\gamma x-\frac{1}{2c},\qquad
+  P=W+A(1-2^{-b-1}),
+\]
+and put $\Phi(x)=2\bigl(Px^{b+1}-W y(x)^{b+1}\bigr)/(b+1)$.
+
+\begin{proposition}\label{prop:diameter}
+Let
+\[
+  \lambda=\min\left\{1,\max\left\{\frac12,
+             \left(\frac{P}{\gamma W}\right)^{1/b}\right\}\right\},
+  \qquad x_*=\frac{1}{2c+1-2c\lambda}.
+\]
+Every maximizing diameter is $nx_*+O(1)$, and
+\[
+  \max_{T\in\T}\I(T)=n^{b+1}\Phi(x_*)+O(n^b).
+\]
+\end{proposition}
+\begin{proof}
+Put $x=D/n$ and $y=y(x)$. For each $j$ write
+$e_j=D-\ceil{j/2}$. Separating the base contribution from that of
+the additional leaves in~\eqref{eq:upper} gives
+\begin{align}
+ U_D={}&2D^b+A\sum_{j=1}^{D-1}e_j^b+
+         W\sum_{j=1}^{q}e_j^b+c\sum_{j=1}^{q}g(e_j)\notag\\
+       &+W_r e_{q+1}^b+r g(e_{q+1}).
+       \label{eq:split}
+\end{align}
+We omit the last line when $r=0$. All the $e_j$ in the sums are
+bounded above and below by positive multiples of $n$, uniformly in
+$D\in\D$. Each eccentricity occurs twice apart from possible boundary
+terms, and $e_q=ny+O(1)$. Since $g(e_j)=O(n^{b-1})$, summation gives
+\begin{align*}
+   \frac{U_D}{n^{b+1}}
+    &=2A\int_{x/2}^{x}t^b\,dt+2W\int_y^{x}t^b\,dt+O(n^{-1})\\
+    &=\Phi(x)+O(n^{-1}).
+\end{align*}
+
+To locate the optimizing integer to within a bounded error, we also
+estimate a finite difference. Take $s=2c$ and suppose that both
+$D$ and $D+s$ are feasible. The quotient $q$ decreases by two and the
+remainder $r$ stays fixed. For every common summand we have
+\[
+  (e_j+s)^b-e_j^b=sb e_j^{b-1}+O(n^{b-2}),\qquad
+  g(e_j+s)-g(e_j)=O(n^{b-2}).
+\]
+The base sum gains $s$ terms at $nx/2+O(1)$ and the sum over full
+positions loses two at $ny+O(1)$. The change in the endpoint terms,
+the partial position and the sum involving $g$ is $O(n^{b-1})$ in
+total. Summing the derivatives over the common terms as above yields
+\begin{align}
+ \frac{U_{D+s}-U_D}{s n^b}
+   &=
+   2A\bigl(x^b-(x/2)^b\bigr)+A(x/2)^b \notag\\
+   &\quad+2W(x^b-y^b)-\frac{W}{c}y^b+O(n^{-1})\notag\\
+   &=\Phi'(x)+O(n^{-1}).
+   \label{eq:difference}
+\end{align}
+All error estimates are uniform because $y\ge x/2\ge 1/(2c+2)$.
+
+Now $\Phi'(x)/(2x^b)=P-\gamma W(y/x)^b$. The ratio $y/x$ increases
+from $1/2$ to $1$ and its derivative is $1/(2cx^2)$. Hence the last
+expression is strictly decreasing with derivative bounded away from
+zero. Its zero, or the appropriate endpoint when there is none, is
+$x_*$. In particular $\Phi$ increases to its maximum at $x_*$ and
+decreases thereafter, with either interval possibly empty.
+
+By~\eqref{eq:difference}, outside an interval of fixed length about
+$nx_*$, a step of size $s$ towards $nx_*$ strictly improves the
+objective whenever that step is feasible. The endpoints of $\D$ are
+$n/(c+1)+O(1)$ and $n+O(1)$, so enlarging the fixed interval ensures
+that this step is feasible outside it. This proves the diameter
+estimate. The formula for the maximum follows from the uniform
+estimate for $U_D/n^{b+1}$.
+\end{proof}
+
+\section{Asymptotics of the minimum}\label{sec:minimum}
+
+Fix $\Delta\ge3$, $a<0$ and $b>0$. Write $M_n=\min_{T\in\T}\I(T)$ and
+put
+\[
+  H=\Delta-1,\qquad L=\log_H n,\qquad
+  A=2^a,\qquad B=3^a,\qquad \kappa=1-2A+B .
+\]
+Strict convexity gives $\kappa>0$. The constants in the error terms
+below may depend on $\Delta,a,b$.
+
+\begin{theorem}\label{thm:asymptotic}
+As $n\to\infty$,
+\begin{equation}\label{eq:minimum}
+  \frac{M_n}{n(2L)^b}
+     = A+\sqrt{\frac{3Ab\kappa}{L}}
+          +O\left(\frac{\log L}{L}\right).
+\end{equation}
+If a minimizing tree has $\ell$ leaves and radius $R$, then
+\begin{equation}\label{eq:leaves}
+  \frac{\ell}{n}\sim\sqrt{\frac{3Ab}{4\kappa L}},
+  \qquad
+  R=L+\frac{n}{\ell}+O(\log L).
+\end{equation}
+\end{theorem}
+
+For any $T\in\T$ with $\ell$ leaves, write $S=\sum_v d(v)^a$.
+At integer arguments $d\ge2$, the line through $(2,A)$ and $(3,B)$
+lies below or on the graph of $d^a$. At $d=1$ the excess over this
+line is $\kappa$. Since $\sum_v(d(v)-2)=-2$, we have
+\begin{equation}\label{eq:secant}
+    S\ge An+\kappa\ell+2(A-B).
+\end{equation}
+Further excess occurs only at degrees at least four. Also
+$\sum_{v:\,d(v)\ge3}(d(v)-2)=\ell-2$, so fewer than $2\ell$ vertices
+have degree different from two.
+
+\subsection{A comparison tree}
+
+\begin{lemma}\label{lem:comparison}
+Let $\ell$ be an integer with $t=n/\ell=\Theta(\sqrt L)$. For all
+sufficiently large $n$ there exists a tree $T\in\T$ with $\ell$ leaves
+such that
+\begin{equation}\label{eq:comparison}
+  \frac{\I(T)}{n(2L)^b}
+   \le A+\frac{\kappa}{t}+\frac{3Abt}{4L}
+             +O\left(\frac{\log L}{L}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Begin with a rooted tree in which the root has $\Delta$ children
+and every other nonleaf has $H$ children. Take the greatest complete
+depth with at most $n/L$ leaves. This gives $\Theta(n/L)$ leaves at
+depth $L+O(\log L)$. Repeatedly give a shallowest leaf two children
+until the number of leaves reaches $\ell$. Each step increases the
+leaf count by one. Completing a generation doubles it, so the
+additional depth is $O(\log L)$.
+
+The tree so far has $O(\ell)$ vertices. Append paths of lengths
+differing by at most one to its leaves until the total order is $n$.
+Each path has length $t+O(1)$. The root still has degree $\Delta$,
+and only the original complete part can have degrees above three.
+The excess omitted from~\eqref{eq:secant} is therefore $O(n/L)$,
+whence
+\[
+   S/n=A+\kappa/t+O(1/L).
 \]
 
-At each level $i<h$ abbreviate $m=m_i$ and $s=m_{i+1}$. Assign the $s$ children as follows, with $H=\Delta-1$. Mark exactly one level $j<h$ to guarantee a vertex of degree $\Delta$.
-
-\textbf{Single center.} When $m=1$, give the center $s$ children. Require $s\le\Delta$, with equality if marked. Its degree is $s$.
-
-\textbf{All other levels.} Each vertex has one neighbor toward the center, or its partner on the center edge. Require $s\le mH$. If unmarked, divide $s$ as evenly as possible among $m$ vertices. If marked, require $s\ge H+1$, give one vertex $H$ children, then divide $s-H$ evenly among the other $m-1$. The degree of each vertex is one plus its child count.
-
-Unmarked levels may also reach $\Delta$. Write $B_i$ for the sum of the $a$-th powers of the degrees at level $i$. At a single center $B_0=s^a$. All vertices at the last level are leaves, so $B_h=m_h$. For $m\ge1$, define
-
+Let $j(v)$ be the distance of $v$ along an appended path, with
+$j(v)=0$ on the old tree. Bounding distances through the root gives
+$e(v)\le2L+t+j(v)+O(\log L)$. Each path contributes
+$t^2/2+O(t)$ to $\sum_v j(v)$. Of its new vertices only the terminal
+one has degree different from two. Consequently
 \[
-  B(m,s)=(m-r)(q+1)^a+r(q+2)^a,\quad s=mq+r,\quad 0\le r<m.
+   \sum_v d(v)^a j(v)=\frac{Ant}{2}+O(n).
 \]
-
-At a non-singleton level with children use $B_i=B(m,s)$ if unmarked and $B_i=\Delta^a+B(m-1,s-H)$ if marked. The single center is handled separately above.
-
-\textbf{Theorem 2.} The sharp lower bound is the following minimum over all admissible diameters, lists (4) and marks. Every minimizing choice gives an attaining tree.
-
+Expanding the upper bound on $e(v)^b/(2L)^b$ at $1$ gives a uniform
+quadratic error of $O(t^2/L^2)=O(1/L)$. Thus
 \[
-  M_n=\min_{D,\,(m_i),\,j}\ \sum_{i=0}^h (R+i)^b B_i.  \tag{5}
+  \frac{\I(T)}{n(2L)^b}
+    \le \frac Sn+\frac{b}{2L}
+        \left(\frac{tS}{n}+\frac{At}{2}\right)
+              +O\left(\frac{\log L}{L}\right),
 \]
+which proves~\eqref{eq:comparison}.
+\end{proof}
 
-\subsubsection*{Why a mark is needed}
+\subsection{Depth and leaf count}
 
-For $n=6$, $\Delta=4$ and $D=3$, the two center vertices share four children. Balancing without a mark gives two children each, hence degrees three and three. That tree fails the maximum-degree requirement. A mark forces counts three and one, giving the required degrees four and two. The four leaves have eccentricity three and both center vertices have eccentricity two. The resulting value is
+There are two restrictions on the width of a level. The degree bound
+limits its growth near the center. Farther out, the number of leaves
+is the more useful restriction.
 
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotic}]
+The correction $\kappa/t+3Abt/(4L)$ in~\eqref{eq:comparison} is
+minimized over positive $t$ at
+\begin{equation}\label{eq:tstar}
+   t_0=\sqrt{\frac{4\kappa L}{3Ab}} .
+\end{equation}
+Taking $\ell$ nearest to $n/t_0$ changes the correction by $O(1/n)$.
+Lemma~\ref{lem:comparison} proves the desired upper estimate.
+
+Now let $T$ be a minimizing tree, with $\ell$ leaves, radius $R$ and
+$t=n/\ell$. Write $i(v)=\dist_T(v,Z)$, so $e(v)=R+i(v)$.
+Level $i$ contains $O(H^i)$ vertices, which implies $R\ge L-O(1)$.
+Let
 \[
-  2^b(4^a+2^a)+4\cdot 3^b.
+   J=\floor{L-2\log_H L},\qquad
+   N=\bigl|\{v:i(v)\ge J\}\bigr|.
 \]
+Summing the geometric bound gives $n-N=O(n/L^2)$. Since $d(v)^a\le1$,
+\begin{equation}\label{eq:deep}
+  \frac{M_n}{n(2L)^b}
+    \ge \left(\frac{R+J}{2L}\right)^b
+        \left(\frac Sn-O(L^{-2})\right).
+\end{equation}
+By~\eqref{eq:secant}, $S/n\ge A>0$. Comparison with the upper
+estimate gives $R\le L+O(\sqrt L)$. In the other direction
+$R+J\ge2L-O(\log L)$. Applying~\eqref{eq:deep} again now yields
+$S/n\le A+O(L^{-1/2})$, and hence $\ell/n=O(L^{-1/2})$.
 
-\subsection*{Why every candidate is attainable}
-
-\subsubsection*{Necessity and the balancing inequality}
-
-Mark the level of a vertex of degree $\Delta$. It cannot be a last-level vertex. At every non-singleton level before the last, two distinct vertices continue along the two sides of a diameter. If one has $H$ children, another has at least one, so $s\ge H+1$. The other conditions follow by counting.
-
-For degrees $x,y$ with $y\ge x+2$, let $A=x^a$, $B=y^a$, $C=(x+1)^a$ and $E=(y-1)^a$. Since $(x+1)(y-1)>xy$ and $a<0$, we get $AB>CE$. Also $A>C$ and $A>E$. Thus
-
+Vertices on the same positive level have disjoint sets of descendant
+leaves. Thus every such level has width at most $\ell$. The $N$
+vertices at levels at least $J$ occupy at most $R-J+1=O(\sqrt L)$
+levels, so $t=\Theta(\sqrt L)$. More precisely,
 \[
-  A(A+B-C-E)=(A-C)(A-E)+(AB-CE)>0.
+  R\ge J+N/\ell-1,\qquad
+  \sum_{i(v)\ge J}(i(v)-J)
+     \ge\sum_{k=0}^{N-1}\floor{k/\ell}
+     \ge\frac{N^2}{2\ell}-O(N).
 \]
+The second inequality packs the vertices into the earliest possible
+levels. Accounting also for the $n-N$ vertices of smaller depth gives
+\begin{equation}\label{eq:packing}
+  R-L\ge t-O(\log L), \qquad
+  \frac1n\sum_v(i(v)-L)\ge \frac t2-O(\log L).
+\end{equation}
 
-Transferring one child from degree $y$ to $x$ strictly reduces the level cost. Exclude the designated vertex. Each transfer reduces the sum of squared degrees by $2(y-x-1)$, so balancing terminates. The level weights are positive, proving the lower inequality in (5).
-
-\subsubsection*{Sufficiency and equality}
-
-Conversely, take any admissible list and mark. At a non-singleton level with children, at least two vertices receive positive counts. This follows from $s\ge2$ for the balanced division, and from $s-H\ge1$ when marked. Choose two such vertices at each of these levels, and two arbitrary vertices at the last level.
-
-Join the two chosen vertices in each successive level to their respective predecessors. At a single center start both paths from the same vertex. At a double center start one from each endpoint of the center edge. Distribute the remaining children according to the remaining counts. Each child gets one parent, so the result is a tree.
-
-The two chosen paths give distance $2h+\delta$, and no pair is farther apart by the route through the center. The diameter is exactly $D$, and (1) gives the promised eccentricities. The mark ensures the exact maximum degree. This proves (5). Strict convexity also shows that any minimizer must have these balanced counts after designating a maximum-degree vertex.
-
-\subsubsection*{A polynomial recurrence}
-
-For each $D$, retain the smallest cost for each state $(i,u,m,z)$. Here $u$ vertices have been placed through level $i$, the current width is $m$, and $z$ records whether a mark has been used. The current level has not yet been charged. Start with cost zero at $(0,1+\delta,1+\delta,0)$.
-
-Choose the next width $s$ and a permitted mark $w\in\{0,1-z\}$. If $F$ denotes the state cost, minimize each destination over all incoming transitions
-
+For $i(v)\ge J$ we have $e(v)-2L=O(\sqrt L)$. The Taylor expansion
+of $(e(v)/(2L))^b$ at $1$ therefore has error $O(1/L)$ at each such
+vertex. The remaining vertices contribute $O(L^{-2})$ to the
+normalized average, including their linear approximations. In the
+linear term we may replace $d(v)^a$ by $A$ with an error of $O(1/L)$
+in the average, since at most $2\ell$ weights differ from $A$ and
+$\ell/n=O(L^{-1/2})$. It follows that
 \[
-  F(i+1,u+s,s,z+w)\ \gets\ F(i,u,m,z)+(R+i)^b B_i.
+  \frac{M_n}{n(2L)^b}
+    =\frac Sn+\frac{Ab}{2L}
+      \left(R-L+\frac1n\sum_v(i(v)-L)\right)+O(1/L).
 \]
+Using~\eqref{eq:secant} and the mean-depth bound
+in~\eqref{eq:packing}, we obtain
+\begin{equation}\label{eq:sharplower}
+  \frac{M_n}{n(2L)^b}
+   \ge A+\frac{\kappa}{t}
+      +\frac{Ab}{2L}\left(R-L+\frac t2\right)
+      -O\left(\frac{\log L}{L}\right).
+\end{equation}
+The radius bound in~\eqref{eq:packing} gives a lower estimate with
+the same correction as in~\eqref{eq:comparison}. Its minimum, attained
+at $t_0$, proves~\eqref{eq:minimum}.
 
-At $i=h$ accept only $u=n,z=1$, adding $mD^b$. Minimize over these terminal values and $D$. The state suffices because every admissible completion can be realized.
+The ratio of the correction at $t$ to its value at $t_0$ equals
+$\tfrac12(t/t_0+t_0/t)$. It tends to one because the error term is
+$o(L^{-1/2})$. Thus $t/t_0\to1$, giving the leaf estimate.
+Finally the right side of~\eqref{eq:sharplower} contains the extra
+term $Ab(R-L-t)/(2L)$ beyond this correction. Comparison with the
+upper estimate gives $R-L-t\le O(\log L)$. The reverse bound follows
+from~\eqref{eq:packing}.
+\end{proof}
 
-There are $O(n)$ choices each for $D,i,u,m,s$ and two choices for each flag. After tabulating the powers this takes $O(n^5)$ arithmetic operations and comparisons, with $O(n^2)$ storage for values using consecutive layers. The model assumes exact real comparisons.
+\begin{corollary}
+Every minimizing tree has $O(n\log L/L)$ vertices of degree at least
+four.
+\end{corollary}
+\begin{proof}
+For $\Delta=3$ there is nothing to prove. Otherwise the excess over
+the secant in~\eqref{eq:secant} has a positive minimum on the finite
+set $\{4,\ldots,\Delta\}$. Retaining this excess
+in~\eqref{eq:sharplower} and comparing with~\eqref{eq:minimum} bounds
+its sum by $O(n\log L/L)$.
+\end{proof}
 
-\section*{3. Diameter selection}
+\section{Formalization and computations}\label{sec:checks}
 
-\subsection*{Which diameter maximizes the index?}
+The inequalities and attainment in Theorems~\ref{thm:upper}
+and~\ref{thm:lower} have been formalized in Lean 4.29.0 and Mathlib.
+In the file \texttt{FiniteBounds.lean}, the theorem
+\texttt{TreeExtrema.problem31} applies to every finite tree of order
+$n$ and maximum degree $\Delta$. It gives two trees on
+$\{0,\ldots,n-1\}$ attaining the respective bounds. The case of a
+single edge is proved separately. In \texttt{ReadBack.lean} the index
+is written out using Mathlib's degree and eccentricity functions.
+The classification of equality cases, the complexity of the recurrence
+and the results of Sections~\ref{sec:diameter} and~\ref{sec:minimum}
+are outside this formalization.
 
-Write $K=cq+r$ with $0\le r<c$. Set $W_s=s+(s+2)^a-A$ and $W=W_c$. The drop bound in Theorem 1 gives $W/c>3/4$.
-
-\subsubsection*{An exact shortcut when the distance exponent is one}
-
-\textbf{Corollary 3.} If $b=1$ and $a<0$, at most $4c$ diameters suffice, including ties. This answers the diameter question in [2, Section 7] for $a=-1$ and $\Delta\ge4$.
-
-Summing $\lceil j/2\rceil$ up to $q$ gives $\lfloor(q+1)^2/4\rfloor$. Thus (3) becomes
-
+We also compared the formulas with direct enumeration of the unlabelled
+trees of orders $2$ through $20$. With one centroid the branches form
+a multiset of rooted trees of order less than $n/2$. With two centroids
+one joins the roots of an unordered pair of rooted trees of order
+$n/2$. Recursively generating rooted trees as multisets of branches
+gave the counts in~\cite{OEIS}. For each tree we used $a=-p/2$,
+$b=q/2$ with
 \[
-  U_D=2D+A[D(D-1)-\lfloor D^2/4\rfloor]+K
+  (p,q)\in
+   \bigl(\{1,2,4,8\}\times\{1,2\}\bigr)
+       \cup\{(1,3),(2,3),(2,4),(6,6)\}.
 \]
-
-\[
-  {}+W[qD-\lfloor(q+1)^2/4\rfloor]+W_r[D-\lceil(q+1)/2\rceil].  \tag{6}
-\]
-
-Fixing $D$ modulo $2c$ fixes $r$ and the parity of the affine function $q$. The coefficient of $D^2$ is
-
-\[
-  \frac{3A}{4}-W\left(\frac{1}{c}+\frac{1}{4c^2}\right)<0.
-\]
-
-In each nonempty class keep the feasible points immediately below and above the quadratic vertex, using the nearest endpoint if it falls outside. Compare all retained values.
-
-\subsubsection*{How large is the optimal diameter?}
-
-Fix $\Delta,a,b$ and let $n$ grow. Write $x=D/n$, $\gamma=1+1/(2c)$, $y=\gamma x-1/(2c)$ and $P=W+A(1-2^{-b-1})$. On $1/(c+1)\le x\le1$ put
-
-\[
-  \Phi(x)=\frac{2}{b+1}[P x^{b+1}-W y^{b+1}].
-\]
-
-\textbf{Proposition 4.} Clamp $(P/(\gamma W))^{1/b}$ to $[1/2,1]$ and call the result $\lambda$. Every maximizing diameter is $nx_*+O(1)$, where $x_*=1/(2c+1-2c\lambda)$. The maximum is $n^{b+1}\Phi(x_*)+O(n^b)$.
-
-\textbf{Proof.} In (3), sum the base terms $Ae_j^b$ over all positions and the increments $We_j^b$ over the first $q$. The error is $O(n^b)$ since $e_j$ is of order $n$. The corresponding integrals have limits $x/2,x$ and $y,x$, each with density two. This gives $U_D=n^{b+1}\Phi(x)+O(n^b)$ uniformly.
-
-For a step $s=2c$, Taylor expansion changes common terms by $s$ times their leading derivatives with total error $O(n^{b-1})$. The base gains $s$ terms at scaled eccentricity $x/2+O(1/n)$ and the full groups lose two at $y+O(1/n)$. The partial group and endpoints change by $O(n^{b-1})$. Integrating the derivatives and including those gains and losses gives
-
-\[
-  \frac{U_{D+s}-U_D}{s n^b}=2A[x^b-(x/2)^b]+A(x/2)^b+2W[x^b-y^b]-\frac{W}{c}y^b+O(1/n)
-\]
-
-\[
-  {}=\Phi^{\prime}(x)+O(1/n).
-\]
-
-Finally $\Phi^{\prime}(x)/(2x^b)=P-\gamma W(y/x)^b$ decreases with slope bounded away from zero. Since $y/x$ increases from $1/2$ to $1$, the difference has the improving sign toward $x_*$ outside a fixed number of steps. The feasible endpoints differ from $n/(c+1)$ and $n$ by $O(1)$.
-
-\section*{4. The minimum for large trees}
-
-\subsection*{How many leaves does a minimizer need?}
-
-Fix $\Delta\ge3$, $a<0$ and $b>0$. Let $Q=\Delta-1$, $L=\log_Q n$, $A=2^a$, $B=3^a$ and $\kappa=1-2A+B>0$ by strict convexity. Throughout this section the constants implicit in the estimates may depend on $\Delta,a,b$.
-
-\textbf{Theorem 5.} The minimum in (5) has the following two-term expansion. If $\ell$ is the number of leaves in any minimizing tree and $R$ is its radius, then the second line also holds.
-
-\[
-  \frac{M_n}{n(2L)^b}=A+\sqrt{\frac{3Ab\kappa}{L}}+O\left(\frac{\log L}{L}\right),  \tag{7}
-\]
-
-\[
-  \frac{\ell}{n}\sim\sqrt{\frac{3Ab}{4\kappa L}},\qquad R=L+\frac{n}{\ell}+O(\log L).  \tag{8}
-\]
-
-\subsubsection*{The price of extra leaves}
-
-Let $S=\sum_v d(v)^a$. For an integer $d\ge2$ the secant through degrees two and three lies below or on $d^a$. At degree one the excess over the secant is $\kappa$. Since the sum of degrees is $2n-2$,
-
-\[
-  S\ge An+\kappa\ell+2(A-B).  \tag{9}
-\]
-
-Only vertices of degree at least four can create further excess. Also $\sum_{d(v)\ge3}(d(v)-2)=\ell-2$, so at most $2\ell$ vertices have degree different from two.
-
-\subsubsection*{A construction giving the upper estimate for the minimum}
-
-Choose $\ell$ nearest to $n\sqrt{3Ab/(4\kappa L)}$. Start with a root of degree $\Delta$ and give each successive generation $Q$ children per vertex. Stop at the largest complete depth with at most $n/L$ leaves. This gives $\Theta(n/L)$ leaves and depth $L+O(\log L)$.
-
-Split shallowest leaves into two children until there are $\ell$ leaves. This takes $O(\log L)$ additional levels because the leaf count grows by a factor $O(\sqrt{L})$. The resulting tree has $O(\ell)$ vertices. Extend its leaves by paths of lengths differing by at most one to reach exactly $n$ vertices. Each path has length $t+O(1)$ for $t=n/\ell$, and the maximum degree remains $\Delta$.
-
-Only the initial complete part can have degree above three. Hence $S/n=A+\kappa/t+O(1/L)$. Let $j(v)$ count steps along an extension, with $j(v)=0$ on the old tree. Bounding distance through the root gives $e(v)\le 2L+t+j(v)+O(\log L)$. Each extension contributes $t^2/2+O(t)$ to the sum of $j(v)$. Only its terminal vertex has weight different from $A$ among the added vertices, so $\sum_v d(v)^a j(v)=Ant/2+O(n)$.
-
-Expand this upper estimate about $2L$. Since $t=\Theta(\sqrt{L})$, the normalized quadratic error is $O(1/L)$. The linear contribution is $b(At+At/2)/(2L)$ up to $O((\log L)/L)$, giving
-
-\[
-  \frac{I_{a,b}(T)}{n(2L)^b}\le A+\frac{\kappa}{t}+\frac{3Abt}{4L}+O\left(\frac{\log L}{L}\right).  \tag{10}
-\]
-
-The chosen leaf count minimizes the displayed correction up to rounding, proving the upper estimate in (7).
-
-\subsection*{The matching lower estimate}
-
-Now let $T$ be any minimizing tree and write $i(v)$ for distance from its center. Recall $e(v)=R+i(v)$. Set $t=n/\ell$. Two constraints control how close to the center the vertices can lie.
-
-\subsubsection*{Most vertices are far from the center}
-
-At depth $i$ there are $O(Q^i)$ vertices since only the single center can have more than $Q$ children. Thus $R\ge L-O(1)$. Set $J=\lfloor L-2\log_Q L\rfloor$. Summing a geometric series shows that only $O(n/L^2)$ vertices have $i(v)<J$. For all others, $e(v)\ge R+J$. Because $d(v)^a\le1$,
-
-\[
-  \frac{M_n}{n(2L)^b}\ge\left(\frac{R+J}{2L}\right)^b\left(\frac{S}{n}-O(L^{-2})\right).  \tag{11}
-\]
-
-By (9), $S/n\ge A$. Inserting the upper estimate (10) into (11) gives $R\le L+O(\sqrt{L})$. Conversely $R+J\ge2L-O(\log L)$, so (11) and (9) give $\ell/n=O(1/\sqrt{L})$.
-
-\subsubsection*{Each level has at most one vertex per descendant leaf}
-
-At a given level, different vertices have disjoint sets of descendant leaves. Thus every level has at most $\ell$ vertices. The $N=n-O(n/L^2)$ vertices at depth at least $J$ occupy $O(\sqrt{L})$ levels, forcing $t=\Theta(\sqrt{L})$. In particular $R\ge J+N/\ell-1$. Packing these levels as early as possible gives
-
-\[
-  \sum_{i(v)\ge J}(i(v)-J)\ge\sum_{j=0}^{N-1}\lfloor j/\ell\rfloor\ge\frac{N^2}{2\ell}-O(N).
-\]
-
-Consequently $R-L\ge t-O(\log L)$ and the mean of $i(v)-L$ is at least $t/2-O(\log L)$.
-
-\subsubsection*{Balancing the two costs}
-
-On the $N$ deep vertices, $e(v)-2L=O(\sqrt{L})$, so Taylor expansion after normalization has error $O(1/L)$ per vertex. The shallow exceptions contribute $O(L^{-2})$ to the normalized average, including the linear approximation. In the linear term we may replace $d(v)^a$ by $A$ at cost $O(1/L)$, since at most $2\ell$ weights differ and $\ell/n=O(1/\sqrt{L})$. Thus
-
-\[
-  \frac{M_n}{n(2L)^b}=\frac{S}{n}+\frac{Ab}{2L}\left(R-L+\frac{1}{n}\sum_v(i(v)-L)\right)+O(1/L).
-\]
-
-Insert (9) and the lower bound on the mean depth to obtain
-
-\[
-  \frac{M_n}{n(2L)^b}\ge A+\frac{\kappa}{t}+\frac{Ab}{2L}\left(R-L+\frac{t}{2}\right)-O\left(\frac{\log L}{L}\right).  \tag{12}
-\]
-
-Substitute $R-L\ge t-O(\log L)$. The correction $\kappa/t+3Abt/(4L)$ is minimized at $t_0=\sqrt{4\kappa L/(3Ab)}$. This proves (7). Its ratio to its minimum is $(t/t_0+t_0/t)/2$, which must tend to one. Thus $t/t_0\to1$. Keeping $R-L$ in (12) and comparing to (7) gives $R-L-t\le O(\log L)$. Together with the opposite bound this proves (8).
-
-One further consequence is that only $O(n(\log L)/L)$ vertices can have degree at least four. Each such vertex gives a fixed positive excess in (9), and retaining that excess in (12) leaves at most $O((\log L)/L)$ after division by $n$.
-
-\section*{5. Reproducibility}
-
-\subsection*{Checks, scope and sources}
-
-\subsubsection*{Finite checks}
-
-We enumerated the unlabelled trees of orders 2 through 20 by size centroids. With a unique centroid, its branches are a multiset of rooted trees of order less than $n/2$. With two centroids, join an unordered pair of rooted trees of order $n/2$. Rooted trees are generated recursively as multisets of smaller rooted trees. The counts match [3].
-
-We tested the exponents $a=-p/2$ and $b=q/2$ for the following twelve pairs.
-
-\[
-  \begin{gathered}(1,1),\ (2,1),\ (4,1),\ (8,1),\ (1,2),\ (2,2),\\ (4,2),\ (8,2),\ (1,3),\ (2,3),\ (2,4),\ (6,6).\end{gathered}
-\]
-
-The integer square root gives the floor of $10^{48}\sqrt{e^q/d^p}$. Each scaled sum has error less than $n$. A gap of at least $n$ decides the comparison. For smaller gaps we matched rational coefficients of squarefree radicals.
-
-\textbf{Result.} All 1,346,023 trees passed all twelve comparisons, covering 2,064 pairs of bounds. The diameter shortcut for $a=-1,b=1$ retained every optimum in 30,628 cases through order 250, including 46 cases with ties.
-
-A separate check reconstructed the leaf move for 1,214,184 trees and tested all 46,983 admissible marked profiles through order 20. It compared degrees, distances and the two center cases using integers. These checks do not establish the universal claims.
-
-\subsubsection*{Reproducing the checks}
-
-The current solver accepts rational exponents. It groups identical radical terms and refines rational intervals until the order is certain. Overlapping intervals at the precision limit stop the computation. See the repository for details. Run with Python 3.10 or later.
-
-\noindent\texttt{python tree\_bounds.py 12 4 --a=-1 --b=1/2 --exact --edges}\par
-
-\noindent\texttt{python tree\_bounds.py --verify 20}\par
-
-\noindent\texttt{python tree\_bounds.py --check-diameters 250}\par
-
-\noindent\texttt{python audit\_trees.py 20}\par
-
-\noindent\texttt{python check\_inequalities.py}\par
-
-\subsubsection*{Sources and priority}
-
-\textbf{[1]} C. J. Casselgren and M. Masre. Extremal values on the general degree-eccentricity index of trees of fixed maximum degree. Australasian Journal of Combinatorics 88(2), 212--220 (2024).
-
-\href{https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf#page=8}{Problem 3.1, p. 219}\par
-
-\textbf{[2]} D. Rupnik Poklukar. Extremal Trees for Degree-Eccentricity Indices. Submitted 10 December 2026. Theorem 4.6 covers the maximum for $b\ge1$. Section 7 identifies the remaining cases.
-
-\href{https://arxiv.org/pdf/2612.16448v1#page=14}{arXiv 2612.16448v1, Sections 3--4 and 7}\par
-
-\href{https://raw.githubusercontent.com/oeis/oeisdata/main/seq/A000/A000055.seq}{[3] OEIS A000055, unlabelled trees by order}\par
-
-The literature search through 13 December 2026 found no earlier full solution. This is an unreviewed draft. Neither priority nor correctness has been independently established.
+The integer square root gives $\floor{10^{48}\sqrt{e^q/d^p}}$ for
+each summand. The error in a scaled sum is less than $n$. When the
+resulting intervals overlapped, we compared the rational coefficients
+of the squarefree radicals.
+
+All $1\,346\,023$ trees gave values within the stated bounds, and
+the computed extrema agreed in all $2\,064$ parameter classes.
+Separate checks covered $1\,214\,184$ leaf moves and $46\,983$ marked
+profiles. For $(a,b)=(-1,1)$ the rule in Proposition~\ref{prop:linear}
+retained every optimal diameter in $30\,628$ cases through order
+$250$, including $46$ cases with ties.
+
+\begin{thebibliography}{9}
+
+\bibitem{CM}
+C.~J. Casselgren and M.~Masre,
+\href{https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf}{Extremal
+values on the general degree-eccentricity index of trees of fixed
+maximum degree},
+\emph{Australas. J. Combin.} \textbf{88} (2024), no.~2, 212--220.
+
+\bibitem{RP}
+D.~Rupnik Poklukar, Extremal trees for degree-eccentricity indices,
+\href{https://arxiv.org/abs/2612.16448v1}{arXiv:2612.16448v1} (2026).
+
+\bibitem{OEIS}
+OEIS Foundation Inc., Number of trees with $n$ unlabeled nodes,
+\emph{The On-Line Encyclopedia of Integer Sequences},
+\href{https://oeis.org/A000055}{A000055}.
+
+\end{thebibliography}
 
 \end{document}

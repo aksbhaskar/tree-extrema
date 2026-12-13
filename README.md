@@ -1,8 +1,8 @@
-# Sharp bounds for the degree–eccentricity index of trees
+# Sharp bounds for the degree-eccentricity index of trees with prescribed maximum degree
 
-**Finite proof 0.3 · Research draft 0.2 · 13 December 2026 · Awaiting independent review**
+Akshat Bhaskar · 13 December 2026 · Preprint awaiting independent review
 
-Lean 4.29.0 checked **both sharp finite bounds and the existence of a tree attaining each bound**. The [main theorem](FiniteBounds.lean#L3924) uses Mathlib’s finite simple trees. A [second file](ReadBack.lean) spells out the sum using Mathlib’s own degrees and eccentricities. See the [proof guide](FINITE-PROOF.md) and [verification record](evidence/finite-verification.json).
+**[Full paper](paper/tree-extrema.pdf)** (10 pages) · **[Finite bounds](paper/finite-bounds.pdf)** (3 pages) · [LaTeX sources and build instructions](paper/README.md)
 
 For a tree $T$ with $n$ vertices and maximum degree **equal to** $\Delta$, consider
 
@@ -10,23 +10,26 @@ $$
 I_{a,b}(T)=\sum_{v\in V(T)}d(v)^a e(v)^b,\qquad a<0,\quad b>0.
 $$
 
-Here $d(v)$ is the degree and $e(v)$ is the greatest distance in edges from $v$ to any vertex. This repository proposes sharp lower and upper bounds for [Casselgren and Masre, Problem 3.1, p. 219](https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf#page=8). It is an extremal graph theory problem posed by those authors.
+Here $d(v)$ is the degree and $e(v)$ is the greatest distance in edges from $v$ to any vertex. This repository proposes sharp lower and upper bounds for [Casselgren and Masre, Problem 3.1, p. 219](https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf#page=8).
 
-[Rupnik Poklukar, Theorem 4.6 and Section 7, v1](https://arxiv.org/pdf/2612.16448v1) treats the upper bound for $b\ge1$. The parts of the draft to examine first are the extension of the upper bound to $0<b<1$ and the lower bound for all $b>0$. Priority remains unconfirmed.
+[Rupnik Poklukar, Theorem 4.6 and Section 7, v1](https://arxiv.org/pdf/2612.16448v1) treats the upper bound for $b\ge1$. The manuscript extends the upper bound to $0<b<1$ and gives the lower bound for all $b>0$. Priority remains unconfirmed.
 
-## What changed in 0.3
+The [short note](paper/finite-bounds.pdf) gives the two finite bounds and their proofs. Sections 2 and 3 of the [full paper](paper/tree-extrema.pdf) include the constructions, a recurrence and a worked example. Sections 4 and 5 study the optimizing diameter and the asymptotics of the minimum.
 
-The [single-file proof](FiniteBounds.lean) now derives the finite formulas from arbitrary trees and constructs extremal trees on $n$ vertices. The 175 public theorems include the main result and the single-edge case. A kernel replay and a separate check of the displayed sum passed. The older [31 supporting statements](lean/README.md) remain available as a historical record. The two counts overlap.
+## Formal verification
 
-The manuscript is still version 0.2. This proof record supersedes its formal verification notes. The classification of every equality case, diameter shortcuts, asymptotic results and correctness of the Python implementation remain outside the formal result.
+Lean 4.29.0 checked both sharp finite bounds and the existence of a tree attaining each bound. The [main theorem](FiniteBounds.lean#L3924) uses Mathlib’s finite simple trees. A [second file](ReadBack.lean) spells out the sum using Mathlib’s own degrees and eccentricities. See the [proof guide](FINITE-PROOF.md) and [verification record](evidence/finite-verification.json).
 
-## What changed in 0.2
+The [single-file proof](FiniteBounds.lean) derives the finite formulas from arbitrary trees and constructs extremal trees on $n$ vertices. The 175 public theorems include the main result and the single-edge case. A kernel replay and a separate check of the displayed sum passed. The older [31 supporting statements](lean/README.md) remain available as a historical record. The two counts overlap.
 
-A fixed-precision calculation in the original demonstration solver could select the wrong witness for exponents extremely close to zero. The revised solver accepts exact rational inputs and stops if it cannot safely order two scores. See the [six-vertex example](ARITHMETIC.md#a-six-vertex-regression-case) and the [full scope of the checks](ARITHMETIC.md). The exhaustive twelve-pair results are unchanged. The finite proofs now use direct algebraic inequalities.
+The classification of every equality case, the diameter shortcuts, the asymptotic results and the correctness of the Python implementation remain outside the formal result.
 
-## Start here
+## Arithmetic in the solver
 
-- Read the [nine-page draft](paper/tree-extrema.pdf), especially Sections 1 and 2. The [LaTeX source](paper/tree-extrema.tex) is a companion version. The PDF was rendered separately. A clean LaTeX build remains to be checked.
+A fixed-precision calculation in the original demonstration solver could select the wrong witness for exponents extremely close to zero. The revised solver accepts exact rational inputs and stops if it cannot safely order two scores. See the [six-vertex example](ARITHMETIC.md#a-six-vertex-regression-case) and the [full scope of the checks](ARITHMETIC.md). The exhaustive twelve-pair results are unchanged.
+
+## Reviewing the results
+
 - Use the [review checklist](REVIEW.md) to examine the claims in order of importance. The asymptotic results can be set aside during the first review.
 - Review the [two elementary inequalities](INEQUALITIES.md) in isolation, then inspect [all six sign deductions](check_inequalities.py).
 - Compare the [formal result and its hypotheses](FINITE-PROOF.md) with the two proposed finite formulas. The [review checklist](REVIEW.md) separates those claims from the stronger conclusions in the manuscript.

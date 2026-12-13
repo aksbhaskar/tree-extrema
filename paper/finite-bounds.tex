@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+
+% Scale the available Latin Modern outlines on compact XeTeX installations.
+\ifdefined\XeTeXversion
+  \IfFileExists{lmsy8.pfb}{}{%
+    \DeclareMathSizes{10}{10}{8}{6}
+    \DeclareFontFamily{OT1}{lmr}{}
+    \DeclareFontShape{OT1}{lmr}{m}{n}{<-9>rm-lmr8 <9-11.5>rm-lmr10 <11.5->rm-lmr12}{}
+    \DeclareFontFamily{OML}{lmm}{\skewchar\font=127 }
+    \DeclareFontShape{OML}{lmm}{m}{it}{<-9>lmmi8 <9-11.5>lmmi10 <11.5->lmmi12}{}
+    \DeclareFontFamily{OMS}{lmsy}{\skewchar\font=48 }
+    \DeclareFontShape{OMS}{lmsy}{m}{n}{<->lmsy10}{}
+  }
+\fi
+
+\newcommand{\T}{\mathcal{T}_{n,\Delta}}
+\newcommand{\I}{I_{a,b}}
+\hypersetup{pdftitle={Two sharp degree-eccentricity bounds for trees},
+            pdfauthor={Akshat Bhaskar}}
+\title{Two sharp degree-eccentricity bounds for trees}
+\author{Akshat Bhaskar}
+\date{December 13, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For trees of prescribed order and maximum degree we give finite
+formulas for the least and greatest values of the general
+degree-eccentricity index when $a<0<b$. The upper bound is a maximum
+over path lengths. The lower bound is a minimum over lists of level
+sizes, with a single mark to enforce the degree constraint.
+\end{abstract}
+
+\section{The upper bound}
+
+Let $\T$ consist of the trees on $n$ vertices with maximum degree
+exactly $\Delta$. Write $d(v)$ for the degree of $v$ and $e(v)$ for
+the greatest distance from $v$ to any other vertex. Casselgren and
+Masre~\cite[Problem~3.1]{CM} ask for bounds on
+\[
+    \I(T)=\sum_{v\in V(T)}d(v)^a e(v)^b,\qquad a<0<b .
+\]
+If $\Delta=1$, the only tree is an edge and its index is $2$.
+Assume $2\le\Delta<n$. Rupnik Poklukar~\cite[Theorem~4.6]{RP}
+determined the maximum for $b\ge1$. The extension to $0<b<1$ uses
+the extra contribution from the far endpoint of a longest path.
+
+Fix such a path $u_0\cdots u_D$. If $u_j$ is the path vertex
+nearest to $v$, at distance $z$, then
+\begin{equation}\label{eq:distance}
+   e(v)=z+\max\{j,D-j\}.
+\end{equation}
+If $u_i$ is nearest to $w$, then $w$ lies within $\min\{i,D-i\}$
+edges of $u_i$ by maximality of $D$. The walk via $u_j,u_i$ has length at most
+$z+|j-i|+\min\{i,D-i\}$, and one endpoint attains~\eqref{eq:distance}.
+
+\begin{lemma}\label{lem:move}
+Every maximizing tree has all its nonleaves on a longest path.
+\end{lemma}
+\begin{proof}
+If some nonleaf lies off the path, choose one, $x$, farthest from it.
+Its $s\ge1$ children are leaves. Write $e=e(x)$, $f(t)=t^b$ and
+$g(t)=f(t+1)-f(t)$. By~\eqref{eq:distance}, $e+1\le D\le2e$.
+Set $r=(1+1/D)^b$. Then $1+1/e\le(1+1/D)^2$ and $e(1+1/D)<D$, so
+\begin{equation}\label{eq:increment}
+  g(e)\le (r-1)\bigl(rf(e)+f(e)\bigr)<2(r-1)f(D)=2g(D).
+\end{equation}
+
+Move the $s$ leaves from $x$ to $u_0$ as in~\cite[Lemma~3.1]{RP}.
+This swaps the degrees of $x$ and $u_0$. No unmoved vertex loses
+eccentricity, since its distances to both original endpoints are
+unchanged. The moved leaves and $u_D$ now have eccentricity $D+1$,
+while $u_0$ retains eccentricity $D$. The gain is at least
+\begin{align*}
+  &s\bigl(f(D+1)-f(e+1)\bigr)
+     -\bigl(1-(s+1)^a\bigr)\bigl(f(D)-f(e)\bigr)+g(D)\\
+  &\qquad\ge 2g(D)-g(e)+(s+1)^a\bigl(f(D)-f(e)\bigr)>0
+\end{align*}
+by~\eqref{eq:increment}. The last $g(D)$ in the first line comes
+from the opposite endpoint $u_D$.
+\end{proof}
+
+Put $c=\Delta-2$ and $K=n-D-1$. Consider integers $D\ge2$ with
+$c\le K\le c(D-1)$. Order the internal vertices of the path from
+the ends inwards, listing $u_1,u_{D-1},u_2,u_{D-2},\ldots$ without
+repetition. Set
+\[
+ e_j=D-\lceil j/2\rceil,\qquad
+ t_j=\min\{c,\max\{0,K-c(j-1)\}\}.
+\]
+
+\begin{theorem}\label{thm:upper}
+The maximum of $\I$ over $\T$ is
+\[
+  \max_D\left\{2D^b+\sum_{j=1}^{D-1}
+     \bigl((2+t_j)^a e_j^b+t_j(e_j+1)^b\bigr)\right\}.
+\]
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:move}, we need only attach $K$ leaves to the
+internal path vertices, with capacity $c$ and at least one full
+position. These are precisely the stated conditions on $D$. With $f,g$
+as in the proof of Lemma~\ref{lem:move}, one more leaf at a position
+of eccentricity $e$ already carrying $k$ leaves adds
+\[
+  M(e,k)=f(e+1)-\eta_{k+2}f(e),\qquad \eta_m=m^a-(m+1)^a.
+\]
+This increases with $k$ by strict convexity. For $m\ge2$ we have
+$0<\eta_m\le2^a-3^a<2^a-4^a\le1/4$. Applying~\eqref{eq:increment}
+with $D=e+1$ gives $g(e+1)-\eta_m g(e)>0$, so $M$ also increases
+with $e$. Swapping inverted counts therefore allows us to put the
+largest counts first. If two positions are partially filled, moving
+one leaf from the later to the earlier strictly increases the sum
+and preserves a full position. The resulting counts are $t_j$.
+Attaching these leaves preserves the diameter and gives the stated
+value by~\eqref{eq:distance}.
+\end{proof}
+
+\section{The lower bound}
+
+Write $D=2h+\delta$ with $h\ge1$, $\delta\in\{0,1\}$ and put
+$H=\Delta-1$. By~\eqref{eq:distance}, a vertex at distance $i$ from
+the central vertex or central edge has eccentricity $h+\delta+i$.
+Let $m_i$ count these vertices. Choose integers
+\begin{equation}\label{eq:widths}
+ m_0=1+\delta,\quad m_i\ge2\ (1\le i\le h),\quad
+ \sum_{i=0}^h m_i=n,\quad 0\le j<h.
+\end{equation}
+The level $j$ is marked to contain a vertex of degree $\Delta$.
+For $s=mq+r$ with $m\ge1$ and $0\le r<m$ put
+\[
+  B(m,s)=(m-r)(q+1)^a+r(q+2)^a .
+\]
+For $i<h$ write $m=m_i$, $s=m_{i+1}$. Require $s\le\Delta$ when
+$m=1$, with equality if marked. For $m\ge2$ require $s\le mH$ and,
+if marked, $s\ge H+1$. Set $B_h=m_h$ and
+\[
+ B_i=\begin{cases}
+     s^a, &m=1,\\
+     B(m,s), &m\ge2,\ i\ne j,\\
+     \Delta^a+B(m-1,s-H), &m\ge2,\ i=j .
+   \end{cases}
+\]
+
+\begin{theorem}\label{thm:lower}
+The minimum of $\I$ over $\T$ equals the least value of
+\[
+       \sum_{i=0}^h (h+\delta+i)^b B_i
+\]
+over the choices in~\eqref{eq:widths} satisfying the stated conditions.
+\end{theorem}
+\begin{proof}
+In any given tree mark the level of a vertex of degree $\Delta$.
+The two ends of a diameter give two vertices on each positive level.
+At each nonsingleton level before the last, two distinct vertices
+continue the diameter. Thus, when one vertex has $H$ children, at
+least one other has a child. This explains the condition $s\ge H+1$.
+The remaining conditions follow by counting.
+
+At a single center the degree is $s$. Elsewhere it is one plus the
+child count. Reserve $H$ children for one vertex at a marked
+nonsingleton level. Among the remaining vertices the least degree
+cost is obtained by balancing the counts, since
+$(x+1)^a+(y-1)^a<x^a+y^a$ for $1\le x<y-1$. This gives precisely
+the lower estimate $B_i$ at each level.
+
+Conversely, choose the indicated balanced counts. At every
+nonsingleton level before the last at least two counts are positive.
+Select two such vertices at each level and two vertices at the final
+level. Join corresponding vertices successively to make two arms of
+length $h$, starting at the single center or at the two endpoints
+of the central edge. Assign all remaining children to the unused
+places. Each noncentral vertex has a unique parent. The arms give a
+path of length $2h+\delta$, and any two vertices can be joined by a
+walk of at most this length via the center. The diameter is therefore
+$2h+\delta$. The marked vertex has degree $\Delta$, and the tree
+realizes every $B_i$ simultaneously.
+\end{proof}
+
+\paragraph{Example.}
+For $n=12$, $\Delta=4$, $a=-1$ and $b=1/2$, the minimum occurs at
+widths $(1,4,7)$ with the center marked, and the maximum at $D=9$.
+The sharp inequalities are
+\[
+  14+\frac{\sqrt2}{4}+\frac{3\sqrt3}{2}
+  \ \le\ I_{-1,1/2}(T)\ \le\
+  12+\frac{3\sqrt2}{2}+\sqrt5+\sqrt6+\sqrt7 .
+\]
+Figure~\ref{fig:trees} shows the two extremal trees. On the left the
+seven leaves have eccentricity four. On the right all four leaves
+have eccentricity nine.
+
+\begin{figure}[!ht]
+\centering
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,
+    vertex/.style={circle,fill=black,inner sep=1.65pt},
+    leaf/.style={circle,draw,fill=white,inner sep=1.5pt},
+    line width=0.5pt]
+  \begin{scope}
+    \coordinate (z) at (0,0);
+    \foreach \i/\x/\y in {1/-1/.55,2/1/.55,3/-1/-.55,4/1/-.55}{
+      \coordinate (v\i) at (\x,\y);
+      \draw (z) -- (v\i);
+    }
+    \foreach \i/\x/\y in {1/-1.92/1.1,1/-2/.27,2/1.92/1.1,
+                          2/2/.27,3/-1.92/-1.1,3/-2/-.27,4/1.92/-1.1}
+      \draw (v\i) -- (\x,\y) node[leaf] {};
+    \foreach \p in {z,v1,v2,v3,v4} \node[vertex] at (\p) {};
+    \node at (0,-1.67) {\small Minimum, $D=4$};
+  \end{scope}
+  \begin{scope}[xshift=4.1cm]
+    \draw (0,0) -- (6.3,0);
+    \foreach \i in {1,...,8} \node[vertex] at (0.7*\i,0) {};
+    \foreach \x in {0,6.3} \node[leaf] at (\x,0) {};
+    \foreach \y in {-1,1} \draw (0.7,0) -- (0.7,\y) node[leaf] {};
+    \node at (3.15,-1.67) {\small Maximum, $D=9$};
+  \end{scope}
+\end{tikzpicture}
+\caption{Trees attaining the two bounds. Open circles denote leaves.}
+\label{fig:trees}
+\end{figure}
+
+\paragraph{Formalization.}
+The Lean 4 file \texttt{FiniteBounds.lean} proves both bounds and
+attainment for Mathlib's finite trees. The main declaration is
+\texttt{TreeExtrema.problem31}. The accompanying \texttt{ReadBack.lean}
+expands the index using the standard degree and eccentricity functions.
+
+\begin{thebibliography}{9}
+\bibitem{CM}
+C.~J. Casselgren and M.~Masre,
+\href{https://ajc.maths.uq.edu.au/pdf/88/ajc_v88_p212.pdf}{Extremal
+values on the general degree-eccentricity index of trees of fixed
+maximum degree},
+\emph{Australas. J. Combin.} \textbf{88} (2024), no.~2, 212--220.
+\bibitem{RP}
+D.~Rupnik Poklukar, Extremal trees for degree-eccentricity indices,
+\href{https://arxiv.org/abs/2612.16448v1}{arXiv:2612.16448v1} (2026).
+\end{thebibliography}
+\end{document}

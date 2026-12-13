@@ -33,9 +33,9 @@
 ## 5. Review stronger claims separately
 
 - [ ] Distinguish attainment of both bounds, which is formalized, from a classification of every maximizer or minimizer.
-- [ ] Check the arithmetic progressions and ties in Corollary 3. This is independent of the finite diameter scan.
-- [ ] Check the fixed-parameter limits, uniformity of the error terms and the feasible comparison constructions in Proposition 4 and Theorem 5.
-- [ ] Reproduce the tests from a clean clone. Confirm the PDF and the LaTeX text against one another after a clean build. Keep reviewer notes separate from automated test logs.
+- [ ] Check the arithmetic progressions and ties in Proposition 4.1. This is independent of the finite diameter scan.
+- [ ] Check the fixed-parameter limits, uniformity of the error terms and the feasible comparison constructions in Proposition 4.2 and Theorem 5.1.
+- [ ] Reproduce the tests from a clean clone. Rebuild [both papers](paper/README.md) from the LaTeX sources. Compare the finite theorems in the short note with Theorems 2.4 and 3.2 of the full paper. Keep reviewer notes separate from automated test logs.
 
 ## Before a public release
 

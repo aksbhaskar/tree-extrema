@@ -2,7 +2,7 @@
 
 This folder preserves the original five modules and their checks. The [version 0.3 guide](../FINITE-PROOF.md) covers the subsequent proof of both finite bounds and attainment in [FiniteBounds.lean](../FiniteBounds.lean#L3924). Use the project root for the new proof.
 
-The files formalize steps from Sections 1 and 2. They do not state or prove the two complete extremum theorems. The results about the optimal diameter and asymptotic behavior in Sections 3 and 4 also remain outside the formalization.
+The five modules formalize steps from Sections 2 and 3 of the current manuscript. The complete finite theorems are in the [root project](../FINITE-PROOF.md). The results about the optimal diameter and asymptotic behavior in Sections 4 and 5 remain outside the formalization.
 
 ## Result on 13 December 2026
 
@@ -24,7 +24,7 @@ The first upload, `0585012`, failed to compile the definition `marginal`. Its re
 
 Root the tree at one endpoint of a longest path. Give the children at each vertex distinct labels. The word for a vertex lists the labels along its unique path from the root. Its length is its depth, and the longest common prefix of two words records their last common ancestor. Removing the last letter gives the parent. The distance is the sum of the two lengths minus twice the length of the common prefix.
 
-In the upper-bound argument, the empty word and the word `r` are the diameter endpoints. The predicate `Diametral V r` asks that the word set contain `r`, be closed under taking prefixes, and have no distance larger than its length. It makes no assumption about eccentricities. The move transfers the children of an off-path vertex to `r`. This is the reflected orientation of the drawing in Section 1.
+In the upper-bound argument, the empty word and the word `r` are the diameter endpoints. The predicate `Diametral V r` asks that the word set contain `r`, be closed under taking prefixes, and have no distance larger than its length. It makes no assumption about eccentricities. The move transfers the children of an off-path vertex to `r`. Interchanging the endpoints gives the orientation used in Section 2 of the manuscript.
 
 For the lower-bound construction, the word starts at the center. With a central edge one Boolean chooses a side. In the parent lists, indices start at zero. When two arms are needed, the first two parents each receive one designated child before the remaining counts are distributed.
 
